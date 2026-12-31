@@ -6,7 +6,7 @@ import {
   types,
   type Settings,
 } from "./model";
-import texts from "./texts.json";
+import texts from "../data/texts.json";
 import { CalculationMethod } from "adhan";
 
 function ensure(condition: unknown): asserts condition {

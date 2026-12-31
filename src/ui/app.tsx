@@ -1,6 +1,6 @@
 import { Brand } from "./Brand";
-import { api } from "./extension-api";
-import { translate } from "./translate";
+import { api } from "../core/extension-api";
+import { translate } from "../core/translate";
 import { PracticeSettings } from "./practice-settings";
 import { words } from "./practice";
 import {
@@ -10,13 +10,13 @@ import {
   cardTypography,
   layoutLabel,
   type Profile,
-} from "./model";
+} from "../core/model";
 import { Tools, Quick } from "./controls";
-import { readingTime } from "./model";
-import { cardPosition, cardStyle, reminderColors } from "./model";
-import { watchTextSize } from "./model";
+import { readingTime } from "../core/model";
+import { cardPosition, cardStyle, reminderColors } from "../core/model";
+import { watchTextSize } from "../core/model";
 import "@fontsource-variable/noto-naskh-arabic";
-import { verses, dailyIndex, reference, chapters, starts } from "./quran";
+import { verses, dailyIndex, reference, chapters, starts } from "../core/quran";
 import { Credit, QuranPicker, DhikrPicker } from "./library";
 
 import React, { useEffect, useState } from "react";
@@ -30,14 +30,14 @@ import {
   phrases,
   read,
   type Settings,
-} from "./model";
-import { schedule, clock } from "./times";
+} from "../core/model";
+import { schedule, clock } from "../core/times";
 import "@fontsource-variable/inter";
-import "./style.css";
-import "./visual.css";
-import "./connected.css";
+import "../styles/style.css";
+import "../styles/visual.css";
+import "../styles/connected.css";
 import { Scene, Icon, Illustration, SettingsScene } from "./scenery";
-import { pointer, cursorValue } from "./cursor";
+import { pointer, cursorValue } from "../core/cursor";
 
 const popup = location.pathname.endsWith("popup.html");
 type City = [string, number, number, string];

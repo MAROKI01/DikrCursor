@@ -1,4 +1,4 @@
-import { api } from "../extension-api";
+import { api } from "../src/core/extension-api";
 export default defineContentScript({
   matches: ["http://*/*", "https://*/*"],
   allFrames: true,

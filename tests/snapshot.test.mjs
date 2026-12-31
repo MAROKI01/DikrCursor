@@ -1,4 +1,4 @@
-import {pack,unpack} from "./snapshot.ts"
+import {pack,unpack} from "../src/core/snapshot.ts"
 import assert from "node:assert/strict"
 const data=JSON.stringify({selection:Array.from({length:6236},(_,i)=>i),title:"تجربة"})
 const parts=await pack(data)

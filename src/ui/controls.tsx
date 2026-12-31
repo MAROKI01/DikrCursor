@@ -1,8 +1,8 @@
-import { api } from "./extension-api";
-import { translate } from "./translate";
+import { api } from "../core/extension-api";
+import { translate } from "../core/translate";
 import React, { useEffect, useState } from "react";
-import { excluded, hostName, labels, types, type Settings } from "./model";
-import { download, parseBackup } from "./backup";
+import { excluded, hostName, labels, types, type Settings } from "../core/model";
+import { download, parseBackup } from "../core/backup";
 
 type Translate = (en: string, ar: string) => string;
 const reasons: Record<string, string[]> = {

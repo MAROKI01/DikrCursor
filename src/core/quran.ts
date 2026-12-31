@@ -1,5 +1,5 @@
-import data from "./quran.json?raw";
-import chapters from "./chapters.json";
+import data from "../data/quran.json?raw";
+import chapters from "../data/chapters.json";
 export { chapters };
 const book = JSON.parse(data) as {
   verses: [string, string, string][];

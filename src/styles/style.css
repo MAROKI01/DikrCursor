@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@source "./app.tsx";
+@source "../ui/app.tsx";
 :root {
   --scale: 1;
   font:

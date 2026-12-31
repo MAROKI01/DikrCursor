@@ -1,8 +1,8 @@
-import { cursorValue } from "../cursor";
-import { excluded } from "../model";
-import { api } from "../extension-api";
-import { cardTypography, layoutLabel, upgrade } from "../model";
-import { cardPosition, cardStyle, reminderColors } from "../model";
+import { cursorValue } from "../src/core/cursor";
+import { excluded } from "../src/core/model";
+import { api } from "../src/core/extension-api";
+import { cardTypography, layoutLabel, upgrade } from "../src/core/model";
+import { cardPosition, cardStyle, reminderColors } from "../src/core/model";
 import arabicFont from "@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2?inline";
 import {
   watchTextSize,
@@ -10,7 +10,7 @@ import {
   ink,
   type Settings,
   type FloatingReminder,
-} from "../model";
+} from "../src/core/model";
 export default defineContentScript({
   matches: ["https://*/*", "http://*/*"],
   main(ctx) {

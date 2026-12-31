@@ -1,7 +1,7 @@
-import { api } from "../extension-api";
-import { excluded, hostName, names, read, type Settings } from "../model";
-import { advance, emptyQueue, enqueue, type Queue } from "../reminders";
-import { clock, schedule } from "../times";
+import { api } from "../src/core/extension-api";
+import { excluded, hostName, names, read, type Settings } from "../src/core/model";
+import { advance, emptyQueue, enqueue, type Queue } from "../src/core/reminders";
+import { clock, schedule } from "../src/core/times";
 export default defineBackground(() => {
   type Reminder = "dhikr" | "ayah";
   const timers = new Map<string, ReturnType<typeof setTimeout>>();

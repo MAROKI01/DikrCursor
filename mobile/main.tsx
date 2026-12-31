@@ -1,10 +1,10 @@
-import { Scene, Icon } from "../scenery";
-import { Brand } from "../Brand";
+import { Scene, Icon } from "../src/ui/scenery";
+import { Brand } from "../src/ui/Brand";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Practice, words } from "../practice";
-import "../style.css";
-import "../visual.css";
+import { Practice, words } from "../src/ui/practice";
+import "../src/styles/style.css";
+import "../src/styles/visual.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/noto-naskh-arabic";
 function Mobile() {

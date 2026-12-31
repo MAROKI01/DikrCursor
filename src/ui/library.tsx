@@ -1,6 +1,6 @@
-import { translate } from "./translate";
+import { translate } from "../core/translate";
 import { useMemo, useState } from "react";
-import { chapters, starts, verses, normalize, notice } from "./quran";
+import { chapters, starts, verses, normalize, notice } from "../core/quran";
 type Props = {
   language: string;
   ar: boolean;

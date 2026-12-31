@@ -1,9 +1,9 @@
-import { pack, unpack } from "./snapshot";
-import { api } from "./extension-api";
+import { pack, unpack } from "../core/snapshot";
+import { api } from "../core/extension-api";
 import React, { useEffect, useState } from "react";
 import { Practice, words } from "./practice";
-import { parseBackup } from "./backup";
-import { types, type Settings } from "./model";
+import { parseBackup } from "../core/backup";
+import { types, type Settings } from "../core/model";
 
 export function PracticeSettings({
   s,

@@ -1,6 +1,6 @@
 import { api } from "./extension-api";
 import { translate } from "./translate";
-import texts from "./texts.json";
+import texts from "../data/texts.json";
 export const types = ["dhikr", "salah", "ayah"] as const;
 export type Kind = (typeof types)[number];
 export const prayers = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
