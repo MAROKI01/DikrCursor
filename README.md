@@ -13,7 +13,8 @@
   <a href="https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.9/dikrcursor-1.0.9-chrome.zip"><strong>Download for Chrome</strong></a> ·
   <a href="#install-in-chrome">Installation</a> ·
   <a href="#themes">Screenshots</a> ·
-  <a href="https://github.com/MAROKI01/DikrCursor/releases/tag/v1.0.9">Release notes</a>
+  <a href="https://github.com/MAROKI01/DikrCursor/releases/tag/v1.0.9">Release notes</a> ·
+  <a href="https://github.com/MAROKI01/DikrCursor/issues/new?template=feedback.yml">Send feedback</a>
 </p>
 
 ## Install in Chrome
@@ -47,6 +48,12 @@ To update, replace the files in the same folder with the new release and click *
 The interface supports English, Arabic, French and Indonesian.
 
 ![Dhikr settings with a floating reminder preview in Mint Valley](docs/screenshots/mint-valley.png)
+
+## Feedback
+
+[Open the feedback form](https://github.com/MAROKI01/DikrCursor/issues/new?template=feedback.yml) to report a bug, suggest a feature or request a content correction. You need a GitHub account to submit a report. [Browse existing reports](https://github.com/MAROKI01/DikrCursor/issues) to follow progress.
+
+Reports are public. Please omit personal details, precise locations, private notes and settings backups.
 
 ## Privacy and permissions
 

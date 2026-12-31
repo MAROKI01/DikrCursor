@@ -1,0 +1,51 @@
+name: DikrCursor feedback
+description: Report a bug, suggest an improvement, or flag a content correction.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve DikrCursor. **This report is public.**
+        Please leave out personal details, exact locations, journal entries, browsing history and settings backups. Crop sensitive information out of screenshots.
+  - type: dropdown
+    id: category
+    attributes:
+      label: What would you like to share?
+      options:
+        - Bug report
+        - Feature request
+        - Content or translation correction
+        - Usability or accessibility feedback
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of DikrCursor?
+      multiple: true
+      options:
+        - Installation or onboarding
+        - Floating reminders
+        - Dhikr
+        - Salah or prayer times
+        - Ayah reader
+        - Settings or appearance
+        - Mobile companion
+        - Other
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened or what would you change?
+      description: For a bug, include what you expected. For a correction, include the verse or dhikr reference and a source if available.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: If relevant, list the steps and how often the problem occurs.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and extension version
+      placeholder: Chrome on Windows 11, DikrCursor 1.0.9
