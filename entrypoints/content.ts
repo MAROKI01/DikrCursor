@@ -1,4 +1,4 @@
-import { cursorValue } from "../src/core/cursor";
+import { mountCountdown, countdownFrame } from "../src/core/countdown";
 import { excluded } from "../src/core/model";
 import { api } from "../src/core/extension-api";
 import { cardTypography, layoutLabel, upgrade } from "../src/core/model";
@@ -57,7 +57,7 @@ export default defineContentScript({
       return !!prefs && !document.hidden && document.hasFocus();
     }
     function position() {
-      if (!active) return;
+      if (!active || x < 0) return;
       const pos = cardPosition(
         x,
         y,
@@ -74,46 +74,10 @@ export default defineContentScript({
 
     const scheme = matchMedia("(prefers-color-scheme: dark)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const pointerSheet = new CSSStyleSheet();
-    function removePointer() {
-      if (!document.adoptedStyleSheets.includes(pointerSheet)) return;
-      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
-        (sheet) => sheet !== pointerSheet,
-      );
-    }
-    function applyPointer() {
-      removePointer();
-      if (
-        !prefs?.design.cursor ||
-        !prefs.ready ||
-        !prefs.running ||
-        prefs.behavior.dnd ||
-        excluded(location.hostname, prefs.behavior.excluded)
-      )
-        return;
-      const mode = prefs.design.mode;
-      const value = cursorValue(
-        prefs.design.cursor,
-        mode === "clay"
-          ? 2
-          : mode === "dark" || (mode === "system" && scheme.matches)
-            ? 1
-            : 0,
-      );
-      pointerSheet.replaceSync(
-        ":where(html,body){cursor:" +
-          value +
-          "} :where(a[href],button,[role=button],summary){cursor:pointer} :where(input,textarea,select,[contenteditable],video,canvas,iframe){cursor:auto}",
-      );
-      document.adoptedStyleSheets.push(pointerSheet);
-    }
-    ctx.onInvalidated(removePointer);
     function redraw() {
-      applyPointer();
       if (active) {
         const item = active;
-        hide();
-        render(item);
+        render(item, true);
       }
     }
     scheme.addEventListener("change", redraw);
@@ -122,10 +86,12 @@ export default defineContentScript({
       scheme.removeEventListener("change", redraw);
       reduced.removeEventListener("change", redraw);
     });
-    function render(item?: FloatingReminder) {
+    function render(item?: FloatingReminder, refresh = false) {
       if (
         !item ||
         !visible() ||
+        !prefs.ready ||
+        excluded(location.hostname, prefs.behavior.excluded) ||
         !prefs.running ||
         prefs.behavior?.dnd ||
         !prefs[item.kind].enabled
@@ -140,13 +106,17 @@ export default defineContentScript({
         return;
       }
       if (
+        !refresh &&
         active &&
         active.kind === kind &&
         active.title === title &&
         active.expires === expires
       )
         return;
-      hide();
+      const entering =
+        !active || active.title !== title || active.kind !== kind;
+      stopObserving();
+      clearTimeout(until);
       active = item;
       const theme = prefs[kind];
       if (x < 0) {
@@ -169,7 +139,8 @@ export default defineContentScript({
             : "full"
           : design.motion;
       Object.assign(card.style, cardStyle(theme, dark, design.mode === "clay"));
-      if (motion === "full")
+      card.getAnimations().forEach((animation) => animation.cancel());
+      if (motion === "full" && entering)
         card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
       const main = document.createElement("div");
       main.dir = "auto";
@@ -195,7 +166,7 @@ export default defineContentScript({
           "display:block;font-size:.88em;margin-bottom:6px;font-weight:650";
         card.prepend(heading);
       }
-      document.documentElement.append(host);
+      if (!host.isConnected) document.documentElement.append(host);
       {
         function scrollText() {
           body.getAnimations().forEach((animation) => animation.cancel());
@@ -229,25 +200,24 @@ export default defineContentScript({
         observer.observe(body);
         observer.observe(viewport);
         stopObserving = () => observer.disconnect();
-        if (!expires) return;
-        if (theme.progress && theme.layout !== "minimal" && motion !== "none") {
-          const bar = document.createElement("div");
-          bar.style.cssText =
-            "height:4px;border-radius:5px;margin-top:10px;transform-origin:" +
-            (prefs.ar ? "right" : "left") +
-            ";background:" +
-            reminderColors(theme, dark, design.mode === "clay").stripe;
-          card.append(bar);
-          bar.animate(
-            [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],
-            {
-              duration,
-              easing: motion === "reduced" ? "steps(5,end)" : "linear",
-              delay: expires - Date.now() - duration,
-              fill: "forwards",
-            },
+        if (expires && theme.progress && motion !== "none") {
+          Object.assign(card.style, countdownFrame(theme.countdown));
+          const dispose = mountCountdown(
+            card,
+            theme,
+            reminderColors(theme, dark, design.mode === "clay").stripe,
+            prefs.ar,
+            duration,
+            motion === "reduced",
+            expires,
           );
+          stopObserving = () => {
+            observer.disconnect();
+            dispose();
+          };
         }
+        position();
+        if (!expires) return;
         until = window.setTimeout(
           () => {
             hide();
@@ -266,35 +236,47 @@ export default defineContentScript({
         reply(true);
       }
     });
+    let pendingPosition = 0;
     function suspend() {
+      cancelAnimationFrame(pendingPosition);
+      pendingPosition = 0;
       hide();
       clearTimeout(pause);
     }
-    ctx.addEventListener(document, "pointermove", (event) => {
-      const entering = x < 0;
-      x = event.clientX;
-      y = event.clientY;
-      if (entering) sync();
-      if (
-        prefs?.dhikr.mode === "pause" &&
-        prefs.dhikr.enabled &&
-        prefs.running
-      ) {
-        if (still || active?.kind === "dhikr") {
-          still = false;
-          send("move");
+    ctx.addEventListener(
+      document,
+      "pointermove",
+      (event) => {
+        const entering = x < 0;
+        x = event.clientX;
+        y = event.clientY;
+        if (entering) sync();
+        if (
+          prefs?.dhikr.mode === "pause" &&
+          prefs.dhikr.enabled &&
+          prefs.running
+        ) {
+          if (still || active?.kind === "dhikr") {
+            still = false;
+            send("move");
+          }
+          clearTimeout(pause);
+          pause = window.setTimeout(
+            () => {
+              still = true;
+              send("pause");
+            },
+            (prefs.dhikr.pauseSeconds ?? 0.8) * 1000,
+          );
         }
-        clearTimeout(pause);
-        pause = window.setTimeout(
-          () => {
-            still = true;
-            send("pause");
-          },
-          (prefs.dhikr.pauseSeconds ?? 0.8) * 1000,
-        );
-      }
-      if (active) position();
-    });
+        if (active && !pendingPosition)
+          pendingPosition = requestAnimationFrame(() => {
+            pendingPosition = 0;
+            position();
+          });
+      },
+      { capture: true },
+    );
     ctx.addEventListener(document, "pointerleave", () => {
       x = -1;
       suspend();
@@ -305,21 +287,22 @@ export default defineContentScript({
     });
     ctx.addEventListener(document, "fullscreenchange", sync);
     ctx.addEventListener(window, "resize", position);
-    ctx.addEventListener(window, "blur", suspend);
+    ctx.addEventListener(window, "blur", () => {
+      suspend();
+    });
     ctx.addEventListener(window, "focus", sync);
     ctx.addEventListener(window, "pageshow", sync);
     api.storage.onChanged.addListener((changes, area) => {
       if (area === "local" && changes.prefs) {
         prefs = upgrade(changes.prefs.newValue as Settings);
-        suspend();
-        applyPointer();
+        clearTimeout(pause);
+        redraw();
         sync();
       }
     });
     ctx.onInvalidated(suspend);
     read().then((s) => {
       prefs = s;
-      applyPointer();
       sync();
     });
   },

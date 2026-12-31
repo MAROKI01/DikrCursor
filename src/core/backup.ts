@@ -1,4 +1,5 @@
 import {
+  countdownStyles,
   profiles,
   upgrade,
   defaults,
@@ -110,6 +111,14 @@ export function parseBackup(json: string) {
   );
   for (const k of types) {
     const theme = s[k];
+    ensure(
+      countdownStyles.includes(theme.countdown) &&
+        ["auto", "ltr", "rtl"].includes(theme.direction) &&
+        ["top", "bottom"].includes(theme.placement) &&
+        Number.isInteger(theme.weight) &&
+        theme.weight >= 2 &&
+        theme.weight <= 7,
+    );
     ensure(
       ["auto", "bubble", "arch", "page"].includes(theme.frame) &&
         ["minimal", "standard", "detailed"].includes(theme.layout) &&

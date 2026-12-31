@@ -16,7 +16,19 @@ export const names = [
   ["Maghrib", "المغرب"],
   ["Isha", "العشاء"],
 ];
+export const countdownStyles = [
+  "line",
+  "beads",
+  "arches",
+  "crescent",
+  "ring",
+  "trace",
+];
 export const appearance = {
+  countdown: "beads",
+  weight: 4,
+  direction: "auto",
+  placement: "bottom",
   frame: "auto",
   progress: true,
   layout: "standard",
@@ -81,6 +93,7 @@ const base = {
   },
   salah: {
     ...theme,
+    countdown: "crescent",
     fill: "#914009",
     stripe: "#ffd16a",
     city: "",
@@ -94,6 +107,7 @@ const base = {
   },
   ayah: {
     ...theme,
+    countdown: "trace",
     fill: "#174e89",
     stripe: "#9fdcff",
     seconds: 12,
@@ -118,8 +132,11 @@ export function upgrade(s: Settings) {
     if (p) {
       p.design = { ...personalization, ...p.design };
       for (const k of types) {
-        p[k].frame ??= "auto";
-        p[k].progress ??= true;
+        Object.assign(p[k], {
+          ...appearance,
+          ...p[k],
+          countdown: p[k].countdown ?? base[k].countdown,
+        });
       }
     }
   }
@@ -127,7 +144,11 @@ export function upgrade(s: Settings) {
   s.profiles ??= {};
   s.design = { ...personalization, ...s.design };
   for (const kind of types)
-    Object.assign(s[kind], { ...appearance, ...s[kind] });
+    Object.assign(s[kind], {
+      ...appearance,
+      ...s[kind],
+      countdown: s[kind].countdown ?? base[kind].countdown,
+    });
   return s;
 }
 export function switchProfile(s: Settings, next: Profile) {
@@ -352,11 +373,7 @@ export function hostName(value: string) {
     return "";
   }
 }
-export function excluded(host: string, domains: string[]) {
-  return domains.some(
-    (domain) => host === domain || host.endsWith("." + domain),
-  );
-}
+export { excluded } from "./exclusions";
 export function readingTime(s: Settings, arabic: string, sub: string) {
   const words = (arabic + " " + (s.ayah.layout === "minimal" ? "" : sub))
     .trim()

@@ -1,3 +1,5 @@
+import { mountCountdown, countdownFrame } from "../core/countdown";
+import { countdownStyles } from "../core/model";
 import { Brand } from "./Brand";
 import { api } from "../core/extension-api";
 import { translate } from "../core/translate";
@@ -37,7 +39,7 @@ import "../styles/style.css";
 import "../styles/visual.css";
 import "../styles/connected.css";
 import { Scene, Icon, Illustration, SettingsScene } from "./scenery";
-import { pointer, cursorValue } from "../core/cursor";
+import { pointer, cursorValue, type CursorState } from "../core/cursor";
 
 const popup = location.pathname.endsWith("popup.html");
 type City = [string, number, number, string];
@@ -118,6 +120,35 @@ function PreviewText({
       </div>
     </div>
   );
+}
+function CountdownPreview({
+  theme,
+  color,
+  ar,
+  seconds,
+  reduced,
+}: {
+  theme: Settings["dhikr" | "salah" | "ayah"];
+  color: string;
+  ar: boolean;
+  seconds: number;
+  reduced: boolean;
+}) {
+  const anchor = React.useRef<HTMLSpanElement>(null);
+  const { countdown, weight, direction, placement } = theme;
+  React.useLayoutEffect(
+    () =>
+      mountCountdown(
+        anchor.current!.parentElement!,
+        theme,
+        color,
+        ar,
+        seconds * 1000,
+        reduced,
+      ),
+    [countdown, weight, direction, placement, color, ar, seconds, reduced],
+  );
+  return <span hidden ref={anchor} />;
 }
 function CursorStage({
   children,
@@ -216,6 +247,7 @@ function App({ initial }: { initial: Settings }) {
   }, []);
   const dark =
     s.design.mode === "dark" || (s.design.mode === "system" && systemDark);
+  const [cursorDemo, setCursorDemo] = useState<CursorState>("idle");
   const tone = dark ? 1 : s.design.mode === "clay" ? 2 : 0;
   const motion =
     s.design.motion === "system"
@@ -229,18 +261,23 @@ function App({ initial }: { initial: Settings }) {
       : tone === 2
         ? "clay"
         : "light";
+    const demo = s.design.cursor ? cursorDemo : "idle";
     document.documentElement.style.setProperty(
       "--pointer",
-      cursorValue(s.design.cursor, tone),
+      cursorValue(s.design.cursor, tone, demo),
     );
     document.documentElement.style.setProperty(
       "--arrow",
       'url("data:image/svg+xml,' +
-        encodeURIComponent(pointer(s.design.cursor, tone)) +
+        encodeURIComponent(pointer(s.design.cursor, tone, demo)) +
         '")',
     );
+    document.documentElement.style.setProperty(
+      "--pressCursor",
+      cursorValue(s.design.cursor, tone, "press"),
+    );
     document.documentElement.dataset.motion = motion;
-  }, [dark, motion, tone, s.design.cursor]);
+  }, [dark, motion, tone, s.design.cursor, cursorDemo]);
   const [saved, commit] = useState(initial);
   const [importSize, stageSize] = useState<number | null>(null);
   const dirty = React.useMemo(
@@ -857,6 +894,9 @@ function App({ initial }: { initial: Settings }) {
       ].join("-")}
       style={{
         ...cardStyle(theme, dark, tone === 2),
+        ...(timed && theme.progress && motion !== "none"
+          ? countdownFrame(theme.countdown)
+          : {}),
       }}
     >
       {theme.layout === "detailed" && (
@@ -873,19 +913,15 @@ function App({ initial }: { initial: Settings }) {
         }
         seconds={timed ? displaySeconds : 0}
       />
-      {timed &&
-        theme.progress &&
-        theme.layout !== "minimal" &&
-        motion !== "none" && (
-          <div
-            className="bar"
-            style={{
-              transformOrigin: s.ar ? "right" : "left",
-              background: reminderColors(theme, dark, tone === 2).stripe,
-              animationDuration: displaySeconds + "s",
-            }}
-          />
-        )}
+      {timed && theme.progress && motion !== "none" && (
+        <CountdownPreview
+          theme={theme}
+          color={reminderColors(theme, dark, tone === 2).stripe}
+          ar={s.ar}
+          seconds={displaySeconds}
+          reduced={motion === "reduced"}
+        />
+      )}
     </div>
   );
   async function detect() {
@@ -1011,6 +1047,10 @@ function App({ initial }: { initial: Settings }) {
             opacity,
             distance,
             progress,
+            countdown: theme.countdown,
+            direction: theme.direction,
+            placement: theme.placement,
+            weight: theme.weight,
             fill,
             stripe,
           });
@@ -1090,10 +1130,7 @@ function App({ initial }: { initial: Settings }) {
       {(["fill", "stripe"] as const).map((key) => {
         if (
           key === "stripe" &&
-          (!timed ||
-            !theme.progress ||
-            theme.layout === "minimal" ||
-            motion === "none")
+          (!timed || !theme.progress || motion === "none")
         )
           return null;
         const label =
@@ -1149,15 +1186,92 @@ function App({ initial }: { initial: Settings }) {
             theme.progress,
             (v) => edit((x) => (x[kind].progress = v)),
             t("Progress bar", "شريط التقدم"),
-            !timed || theme.layout === "minimal" || motion === "none",
+            !timed || motion === "none",
           )}
-          {(!timed || theme.layout === "minimal" || motion === "none") && (
+          {theme.progress && (
+            <>
+              {select(
+                tr(
+                  "Countdown style",
+                  "نمط العد التنازلي",
+                  "Style du décompte",
+                  "Gaya hitung mundur",
+                ),
+                theme.countdown,
+                countdownStyles,
+                (v) => edit((x) => (x[kind].countdown = v)),
+                [
+                  tr("Silk line", "خط حريري", "Fil de soie", "Garis sutra"),
+                  tr(
+                    "Tasbih beads",
+                    "حبات المسبحة",
+                    "Chapelet",
+                    "Butiran tasbih",
+                  ),
+                  tr("Prayer arches", "أقواس المسجد", "Arcades", "Lengkungan"),
+                  tr(
+                    "Crescent trail",
+                    "مسار الهلال",
+                    "Croissant",
+                    "Jejak bulan sabit",
+                  ),
+                  tr("Corner ring", "حلقة الزاوية", "Anneau", "Cincin sudut"),
+                  tr("Frame trace", "محيط الإطار", "Contour", "Bingkai"),
+                ],
+              )}
+              {select(
+                tr("Direction", "الاتجاه", "Direction", "Arah"),
+                theme.direction,
+                ["auto", "ltr", "rtl"],
+                (v) => edit((x) => (x[kind].direction = v)),
+                [
+                  tr("Automatic", "تلقائي", "Automatique", "Otomatis"),
+                  tr(
+                    "Left to right",
+                    "من اليسار لليمين",
+                    "Vers la droite",
+                    "Ke kanan",
+                  ),
+                  tr(
+                    "Right to left",
+                    "من اليمين لليسار",
+                    "Vers la gauche",
+                    "Ke kiri",
+                  ),
+                ],
+              )}
+              {select(
+                tr("Position", "الموضع", "Position", "Posisi"),
+                theme.placement,
+                ["top", "bottom"],
+                (v) => edit((x) => (x[kind].placement = v)),
+                [
+                  tr("Top", "أعلى", "Haut", "Atas"),
+                  tr("Bottom", "أسفل", "Bas", "Bawah"),
+                ],
+              )}
+              <label className="scaleControl">
+                {tr("Thickness", "السُمك", "Épaisseur", "Ketebalan")}
+                <input
+                  type="range"
+                  min="2"
+                  max="7"
+                  value={theme.weight}
+                  onChange={(e) =>
+                    edit((x) => (x[kind].weight = Number(e.target.value)))
+                  }
+                />
+                <output>{theme.weight}</output>
+              </label>
+            </>
+          )}
+          {(!timed || motion === "none") && (
             <p>
               {tr(
-                "The bar needs a timed reminder, Standard or Detailed layout, and motion enabled.",
-                "يتطلب الشريط تذكيرًا مؤقتًا مع تخطيط عادي أو مفصل وتفعيل الحركة.",
-                "Activez un rappel temporisé, une animation et une mise en page standard ou détaillée.",
-                "Gunakan pengingat berwaktu, tampilan standar atau detail, dan aktifkan animasi.",
+                "Use a timed reminder and enable motion to see the countdown.",
+                "فعّل الحركة واختر تذكيرًا مؤقتًا لإظهار العد التنازلي.",
+                "Activez une durée et les animations.",
+                "Aktifkan pengingat berwaktu dan animasi.",
               )}
             </p>
           )}
@@ -1208,7 +1322,9 @@ function App({ initial }: { initial: Settings }) {
             className="secondary"
             onClick={() =>
               edit((x) => {
-                Object.assign(x[kind], appearance);
+                Object.assign(x[kind], appearance, {
+                  countdown: defaults[kind].countdown,
+                });
                 x[kind].scale = 100;
                 x[kind].corner = "bottom-right";
                 x[kind].fill = defaults[kind].fill;
@@ -1923,6 +2039,45 @@ function App({ initial }: { initial: Settings }) {
                     "حرّك المؤشر هنا لتجربة البطاقة.",
                   )}
                 </small>
+                {!wizard && panel === 2 && (
+                  <>
+                    {select(
+                      tr(
+                        "Cursor · all reminders",
+                        "المؤشر · كل التذكيرات",
+                        "Curseur · tous les rappels",
+                        "Kursor · semua pengingat",
+                      ),
+                      String(s.design.cursor),
+                      ["0", "1", "2", "3"],
+                      (v) => edit((x) => (x.design.cursor = Number(v))),
+                      [
+                        t("System", "النظام"),
+                        tr("Olive", "زيتون", "Olive", "Zaitun"),
+                        tr("Crescent", "هلال", "Croissant", "Bulan sabit"),
+                        tr("Star", "نجمة", "Étoile", "Bintang"),
+                      ],
+                    )}
+                    {!!s.design.cursor &&
+                      select(
+                        tr(
+                          "Preview state",
+                          "حالة المعاينة",
+                          "État aperçu",
+                          "Status pratinjau",
+                        ),
+                        cursorDemo,
+                        ["idle", "hover", "press", "busy"],
+                        (v) => setCursorDemo(v as typeof cursorDemo),
+                        [
+                          tr("Default", "عادي", "Normal", "Normal"),
+                          tr("Hover", "تمرير", "Survol", "Sorot"),
+                          tr("Click", "نقر", "Clic", "Klik"),
+                          tr("Loading", "تحميل", "Chargement", "Memuat"),
+                        ],
+                      )}
+                  </>
+                )}
                 {wizard ? (
                   cardEditor
                 ) : (
@@ -2014,10 +2169,10 @@ function App({ initial }: { initial: Settings }) {
                 </div>
                 <p>
                   {tr(
-                    "Applies on supported websites. Links and form fields keep their usual pointers.",
-                    "يظهر على المواقع المدعومة مع الحفاظ على مؤشرات الروابط والحقول.",
-                    "Sur les sites compatibles, les liens et champs gardent leur curseur.",
-                    "Tautan dan formulir tetap memakai kursor biasa.",
+                    "Custom cursors respond to links, presses and loading. Text and resize tools keep their native shapes.",
+                    "يتغير المؤشر عند المرور على الروابط والضغط والتحميل، مع الحفاظ على مؤشرات النص وتغيير الحجم.",
+                    "Le curseur réagit aux liens, aux clics et au chargement. Les outils de texte et de taille restent natifs.",
+                    "Kursor berubah saat menyorot tautan, menekan dan memuat. Teks dan pengubahan ukuran tetap asli.",
                   )}
                 </p>
               </article>

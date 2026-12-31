@@ -607,3 +607,13 @@ html .connected .previewButtons button:focus-visible {
     background: linear-gradient(90deg, var(--hero), transparent 68%);
   }
 }
+html[data-theme] .cursorStage::before {
+  pointer-events: none;
+  z-index: 3;
+}
+html[data-theme] .cursorStage .pageMock {
+  pointer-events: none;
+}
+html[data-theme] .cursorStage:active {
+  cursor: var(--pressCursor);
+}

@@ -20,7 +20,7 @@
   },
   "type": "module",
   "name": "dikrcursor",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "private": true,
   "scripts": {
     "build": "wxt build",
