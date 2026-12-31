@@ -7,7 +7,63 @@
 <h2 align="center" dir="rtl" lang="ar">﴿ فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ ﴾</h2>
 <p align="center" dir="rtl" lang="ar">سورة البقرة · الآية ١٥٢</p>
 
-A browser extension for Dhikr, Salah and Ayah reminders beside your cursor. The settings page combines content selection, timing and a live card preview for each reminder. The standalone mobile companion includes a Tasbih counter and a reflection journal.
+<p align="center">
+  Dhikr, prayer times and Quran verses beside your cursor.<br>
+  <strong>First release · v1.0.9</strong><br>
+  <a href="https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.9/dikrcursor-1.0.9-chrome.zip"><strong>Download for Chrome</strong></a> ·
+  <a href="#install-in-chrome">Installation</a> ·
+  <a href="#themes">Screenshots</a> ·
+  <a href="https://github.com/MAROKI01/DikrCursor/releases/tag/v1.0.9">Release notes</a>
+</p>
+
+## Install in Chrome
+
+1. Download [dikrcursor-1.0.9-chrome.zip](https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.9/dikrcursor-1.0.9-chrome.zip) from the release assets. The **Source code** archives require a separate build.
+2. Extract the ZIP into a folder you plan to keep.
+3. Open `chrome://extensions` in desktop Chrome and turn on **Developer mode**.
+4. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
+5. Choose your reminders, set your prayer location if using Salah, and finish setup. Pin DikrCursor from Chrome’s **Extensions** menu for quick access.
+
+**Try it now.** Open a regular website, refresh it if it was already open, and press **Alt + Shift + Y** to request a reminder. Chrome’s internal pages and the Chrome Web Store restrict extensions. If the shortcut is unavailable, check `chrome://extensions/shortcuts`.
+
+To update, replace the files in the same folder with the new release and click **Reload** on DikrCursor’s extension card.
+
+## Themes
+
+| Mint Valley | Midnight Gold | Atlas Clay |
+| :---: | :---: | :---: |
+| ![Mint Valley prayer times](docs/screenshots/mint-valley-popup.png) | ![Midnight Gold prayer times](docs/screenshots/midnight-gold-popup.png) | ![Atlas Clay prayer times](docs/screenshots/atlas-clay-popup.png) |
+| [Dhikr card design](docs/screenshots/mint-valley.png) | [Salah settings](docs/screenshots/midnight-gold.png) | [Ayah timing](docs/screenshots/atlas-clay.png) |
+
+## What you can do
+
+- **Dhikr** — Choose adhkar or add your own. Show them at random, on a schedule, when the cursor pauses, or continuously.
+- **Salah** — Configure your city, calculation method, individual prayer alerts and advance reminders.
+- **Ayah** — Select surahs or individual verses from the full Quran. Read Arabic with an optional English translation and verse references.
+- **Customize each reminder** — Adjust its frame, colors, size, opacity and cursor position in the live preview. Copy a design across reminders while keeping their schedules separate.
+- **Control interruptions** — Exclude websites, snooze alerts, or pause reminders while typing, sharing your screen or watching video.
+- **Daily tools** — Set a Tasbih goal and keep a reflection journal. These tools are also available in the standalone mobile companion.
+
+The interface supports English, Arabic, French and Indonesian.
+
+![Dhikr settings with a floating reminder preview in Mint Valley](docs/screenshots/mint-valley.png)
+
+## Privacy and permissions
+
+DikrCursor uses website access to display the floating card on supported pages. You can enter a city manually instead of granting location access. Journal entries and counts stay in the local browser profile. Anyone with access to that profile can read them.
+
+## Development
+
+Use Node.js 24 and npm. From the repository root, run
+
+```sh
+npm ci
+npm run check
+node tests/snapshot.test.mjs
+npm run build
+```
+
+Load `.output/chrome-mv3` using **Load unpacked**. Use `npm run zip`, `npm run edge` or `npm run firefox` to package the extension. For the mobile companion, run `npm run mobile` and serve `.output/mobile` over localhost or HTTPS for offline support.
 
 ## Project structure
 
@@ -22,21 +78,6 @@ A browser extension for Dhikr, Salah and Ayah reminders beside your cursor. The 
 | `mobile/` | Offline mobile companion and build script |
 | `tests/` | Automated checks |
 
-## Development
+## Credits
 
-Use Node.js 24 and npm. Run these commands from the repository root.
-
-- `npm ci` installs the locked dependencies.
-- `npm run check` generates WXT types and checks TypeScript.
-- `node tests/snapshot.test.mjs` tests backup serialization.
-- `npm run build` builds the unpacked Chrome extension in `.output/chrome-mv3`.
-
-Open `chrome://extensions`, enable Developer mode, choose **Load unpacked** and select that directory. Complete onboarding and test on a regular web page.
-
-## Packaging
-
-Run `npm run zip`, `npm run edge` or `npm run firefox` for the corresponding extension archive. Run `npm run mobile` to build the companion and serve `.output/mobile` over localhost or HTTPS for offline support.
-
-## Data
-
-The extension bundles Quran text and translation, adhkar and a city database. See the in-app credits and the notice in `src/data/quran.json` for attribution. The companion stores its journal and counts locally in the browser profile.
+See the in-app credits and the notice in [the Quran dataset](src/data/quran.json) for text and translation attribution. City data includes GeoNames information under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
