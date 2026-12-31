@@ -1,0 +1,782 @@
+{
+  "Saved on this device": [
+    "Enregistré sur cet appareil",
+    "Disimpan di perangkat ini"
+  ],
+  "Could not save. Please retry.": [
+    "Échec de l’enregistrement. Réessayez.",
+    "Gagal menyimpan. Coba lagi."
+  ],
+  " min ": [
+    " min ",
+    " mnt "
+  ],
+  " sec": [
+    " s",
+    " dtk"
+  ],
+  "min": [
+    "min",
+    "mnt"
+  ],
+  "sec": [
+    "s",
+    "dtk"
+  ],
+  "Text size": [
+    "Taille du texte",
+    "Ukuran teks"
+  ],
+  "Smaller text": [
+    "Réduire",
+    "Perkecil"
+  ],
+  "Larger text": [
+    "Agrandir",
+    "Perbesar"
+  ],
+  "Dismiss": [
+    "Fermer",
+    "Tutup"
+  ],
+  "Today’s ayah": [
+    "Verset du jour",
+    "Ayat hari ini"
+  ],
+  "Back": [
+    "Retour",
+    "Kembali"
+  ],
+  "Surah": [
+    "Sourate",
+    "Surah"
+  ],
+  "Ayah": [
+    "Verset",
+    "Ayat"
+  ],
+  "Previous ayah": [
+    "Verset précédent",
+    "Ayat sebelumnya"
+  ],
+  "Next ayah": [
+    "Verset suivant",
+    "Ayat berikutnya"
+  ],
+  "English translation": [
+    "Traduction anglaise",
+    "Terjemahan Inggris"
+  ],
+  "Ayah settings": [
+    "Réglages du verset",
+    "Pengaturan ayat"
+  ],
+  "Prayer times": [
+    "Prières",
+    "Waktu salat"
+  ],
+  "Settings": [
+    "Réglages",
+    "Setelan"
+  ],
+  "Local time": [
+    "Heure locale",
+    "Waktu lokal"
+  ],
+  "Reminders": [
+    "Rappels",
+    "Pengingat"
+  ],
+  "Set prayer location": [
+    "Lieu de prière",
+    "Lokasi salat"
+  ],
+  "Complete setup": [
+    "Terminer",
+    "Selesaikan"
+  ],
+  "Read today’s ayah": [
+    "Lire le verset du jour",
+    "Baca ayat hari ini"
+  ],
+  "Welcome to DikrCursor": [
+    "Bienvenue sur DikrCursor",
+    "Selamat datang di DikrCursor"
+  ],
+  "Review your reminders": [
+    "Vérifiez vos rappels",
+    "Periksa pengingat"
+  ],
+  "Try your reminders": [
+    "Essayez vos rappels",
+    "Coba pengingat"
+  ],
+  "Choose an ayah": [
+    "Choisir un verset",
+    "Pilih ayat"
+  ],
+  "Choose a dhikr": [
+    "Choisir un dhikr",
+    "Pilih zikir"
+  ],
+  "Prayer time": [
+    "Heure de prière",
+    "Waktu salat"
+  ],
+  "My location": [
+    "Ma position",
+    "Lokasi saya"
+  ],
+  "Location unavailable. Choose a city manually.": [
+    "Position indisponible. Choisissez une ville.",
+    "Lokasi tidak tersedia. Pilih kota."
+  ],
+  "Finish setup": [
+    "Terminer",
+    "Selesai"
+  ],
+  "Try my setup": [
+    "Essayer",
+    "Coba setelan"
+  ],
+  "Continue": [
+    "Continuer",
+    "Lanjut"
+  ],
+  "Profile": [
+    "Profil",
+    "Profil"
+  ],
+  "Finish the current selection first": [
+    "Terminez votre sélection",
+    "Selesaikan pilihan dulu"
+  ],
+  "Personal": [
+    "Personnel",
+    "Pribadi"
+  ],
+  "Work": [
+    "Travail",
+    "Kerja"
+  ],
+  "Study": [
+    "Étude",
+    "Belajar"
+  ],
+  "Choose what you’d like to see beside your cursor.": [
+    "Choisissez les rappels à afficher près du curseur.",
+    "Pilih pengingat di samping kursor."
+  ],
+  " ayat · ": [
+    " versets · ",
+    " ayat · "
+  ],
+  "Edit": [
+    "Modifier",
+    "Ubah"
+  ],
+  "Move here to try your reminder": [
+    "Déplacez le curseur ici pour essayer",
+    "Gerakkan kursor ke sini"
+  ],
+  "General": [
+    "Général",
+    "Umum"
+  ],
+  " reminders": [
+    " · Rappels",
+    " · Pengingat"
+  ],
+  "Adhkar library": [
+    "Bibliothèque d’adhkar",
+    "Koleksi zikir"
+  ],
+  "selected": [
+    "sélectionnés",
+    "dipilih"
+  ],
+  "Custom dhikr": [
+    "Dhikr personnel",
+    "Zikir pribadi"
+  ],
+  "Schedule": [
+    "Planification",
+    "Jadwal"
+  ],
+  "Display mode": [
+    "Affichage",
+    "Mode tampilan"
+  ],
+  "Random": [
+    "Aléatoire",
+    "Acak"
+  ],
+  "Fixed interval": [
+    "Intervalle fixe",
+    "Interval tetap"
+  ],
+  "Persistent": [
+    "Permanent",
+    "Selalu tampil"
+  ],
+  "On pause": [
+    "À l’arrêt",
+    "Saat berhenti"
+  ],
+  "Frequency": [
+    "Fréquence",
+    "Frekuensi"
+  ],
+  "Average wait": [
+    "Attente moyenne",
+    "Waktu tunggu rata-rata"
+  ],
+  "Pause delay": [
+    "Délai",
+    "Jeda"
+  ],
+  "Location": [
+    "Lieu",
+    "Lokasi"
+  ],
+  "City": [
+    "Ville",
+    "Kota"
+  ],
+  "Use my location": [
+    "Utiliser ma position",
+    "Gunakan lokasi saya"
+  ],
+  "No matches. Try a nearby city.": [
+    "Aucun résultat. Essayez une autre ville.",
+    "Tidak ada hasil. Coba kota lain."
+  ],
+  "Latitude": [
+    "Latitude",
+    "Lintang"
+  ],
+  "Longitude": [
+    "Longitude",
+    "Bujur"
+  ],
+  "Prayer calculation": [
+    "Horaires de prière",
+    "Perhitungan salat"
+  ],
+  "Calculation method": [
+    "Méthode de calcul",
+    "Metode"
+  ],
+  "Muslim World League": [
+    "Ligue islamique mondiale",
+    "Liga Muslim Dunia"
+  ],
+  "Karachi": [
+    "Karachi",
+    "Karachi"
+  ],
+  "Umm al-Qura": [
+    "Umm al-Qura",
+    "Umm al-Qura"
+  ],
+  "Egyptian": [
+    "Égypte",
+    "Mesir"
+  ],
+  "North America": [
+    "Amérique du Nord",
+    "Amerika Utara"
+  ],
+  "Turkey": [
+    "Turquie",
+    "Turki"
+  ],
+  "Dubai": [
+    "Dubaï",
+    "Dubai"
+  ],
+  "Singapore": [
+    "Singapour",
+    "Singapura"
+  ],
+  "Moonsighting Committee": [
+    "Comité d’observation lunaire",
+    "Komite rukyat"
+  ],
+  "Hanafi Asr": [
+    "Asr hanafite",
+    "Asar Hanafi"
+  ],
+  "Before prayer": [
+    "Avant la prière",
+    "Sebelum salat"
+  ],
+  "Prayer alerts": [
+    "Alertes de prière",
+    "Peringatan salat"
+  ],
+  "Surahs and ayat": [
+    "Sourates et versets",
+    "Surah dan ayat"
+  ],
+  "Verse rotation": [
+    "Rotation",
+    "Rotasi ayat"
+  ],
+  "Next selected verse": [
+    "Verset suivant",
+    "Ayat pilihan berikutnya"
+  ],
+  "Rotate daily": [
+    "Chaque jour",
+    "Setiap hari"
+  ],
+  "Display": [
+    "Affichage",
+    "Tampilan"
+  ],
+  "Verse reference": [
+    "Référence",
+    "Referensi ayat"
+  ],
+  "Automatic reading time": [
+    "Temps de lecture automatique",
+    "Waktu baca otomatis"
+  ],
+  "Words per minute": [
+    "Mots par minute",
+    "Kata per menit"
+  ],
+  "Preview duration": [
+    "Durée de l’aperçu",
+    "Durasi pratinjau"
+  ],
+  "Show translation": [
+    "Afficher la traduction",
+    "Tampilkan terjemahan"
+  ],
+  "Minimum display": [
+    "Durée minimale",
+    "Durasi minimum"
+  ],
+  "Show for": [
+    "Durée",
+    "Durasi"
+  ],
+  "Live preview": [
+    "Aperçu interactif",
+    "Pratinjau langsung"
+  ],
+  "Replay": [
+    "Rejouer",
+    "Ulangi"
+  ],
+  "Move your pointer here to test the card.": [
+    "Déplacez le curseur ici pour tester.",
+    "Gerakkan kursor ke sini untuk mencoba."
+  ],
+  "Appearance": [
+    "Apparence",
+    "Tampilan"
+  ],
+  "Layout": [
+    "Disposition",
+    "Tata letak"
+  ],
+  "Minimal": [
+    "Minimal",
+    "Minimal"
+  ],
+  "Standard": [
+    "Standard",
+    "Standar"
+  ],
+  "Detailed": [
+    "Détaillé",
+    "Detail"
+  ],
+  "Background opacity": [
+    "Opacité du fond",
+    "Opasitas latar"
+  ],
+  "Cursor distance": [
+    "Distance au curseur",
+    "Jarak kursor"
+  ],
+  "Card size": [
+    "Taille",
+    "Ukuran kartu"
+  ],
+  "Cursor position": [
+    "Position",
+    "Posisi"
+  ],
+  "Below right": [
+    "En bas à droite",
+    "Kanan bawah"
+  ],
+  "Below left": [
+    "En bas à gauche",
+    "Kiri bawah"
+  ],
+  "Above right": [
+    "En haut à droite",
+    "Kanan atas"
+  ],
+  "Above left": [
+    "En haut à gauche",
+    "Kiri atas"
+  ],
+  "Card color": [
+    "Couleur du rappel",
+    "Warna kartu"
+  ],
+  "Progress bar": [
+    "Progression",
+    "Bilah progres"
+  ],
+  "Reset appearance": [
+    "Réinitialiser",
+    "Atur ulang tampilan"
+  ],
+  "Theme": [
+    "Thème",
+    "Tema"
+  ],
+  "System": [
+    "Système",
+    "Sistem"
+  ],
+  "Light": [
+    "Clair",
+    "Terang"
+  ],
+  "Dark": [
+    "Sombre",
+    "Gelap"
+  ],
+  "Motion": [
+    "Animations",
+    "Animasi"
+  ],
+  "Full": [
+    "Complètes",
+    "Penuh"
+  ],
+  "Reduced": [
+    "Réduites",
+    "Berkurang"
+  ],
+  "Off": [
+    "Aucune",
+    "Mati"
+  ],
+  "Long passages advance in pages when motion is reduced or off.": [
+    "Les textes longs avancent par pages si les animations sont réduites ou désactivées.",
+    "Teks panjang dibagi per halaman jika animasi dikurangi atau dimatikan."
+  ],
+  "Reader and reminder fonts": [
+    "Polices de lecture et de rappel",
+    "Font pembaca dan pengingat"
+  ],
+  "Arabic": [
+    "Arabe",
+    "Arab"
+  ],
+  "English": [
+    "Anglais",
+    "Inggris"
+  ],
+  "Arabic size": [
+    "Taille de l’arabe",
+    "Ukuran Arab"
+  ],
+  "English size": [
+    "Taille de l’anglais",
+    "Ukuran Inggris"
+  ],
+  "Backup loaded. Save changes to apply.": [
+    "Copie chargée. Enregistrez pour appliquer.",
+    "Cadangan dimuat. Simpan untuk menerapkan."
+  ],
+  "Language and text": [
+    "Langue et texte",
+    "Bahasa dan teks"
+  ],
+  "Language": [
+    "Langue",
+    "Bahasa"
+  ],
+  "Reminder behavior": [
+    "Comportement des rappels",
+    "Perilaku pengingat"
+  ],
+  "Gap between reminders": [
+    "Intervalle entre rappels",
+    "Jeda antar pengingat"
+  ],
+  "Let Salah interrupt reminders": [
+    "Priorité aux prières",
+    "Utamakan salat"
+  ],
+  "Resume interrupted reminders": [
+    "Reprendre les rappels interrompus",
+    "Lanjutkan pengingat"
+  ],
+  "Pause in full screen": [
+    "Pause en plein écran",
+    "Jeda di layar penuh"
+  ],
+  "Do not disturb": [
+    "Ne pas déranger",
+    "Jangan ganggu"
+  ],
+  "Select at least one ayah.": [
+    "Choisissez au moins un verset.",
+    "Pilih minimal satu ayat."
+  ],
+  "Select at least one dhikr.": [
+    "Choisissez au moins un dhikr.",
+    "Pilih minimal satu zikir."
+  ],
+  "Salah needs a city. Search in English and select a result.": [
+    "Recherchez une ville en anglais et sélectionnez un résultat.",
+    "Cari kota dalam bahasa Inggris dan pilih hasilnya."
+  ],
+  "Unsaved changes": [
+    "Modifications en attente",
+    "Perubahan belum disimpan"
+  ],
+  "Discard": [
+    "Annuler",
+    "Batalkan"
+  ],
+  "Save changes": [
+    "Enregistrer",
+    "Simpan perubahan"
+  ],
+  "Last website · Queued": [
+    "Dernier site · En attente",
+    "Situs terakhir · Antrean"
+  ],
+  "End snooze": [
+    "Reprendre",
+    "Lanjutkan"
+  ],
+  "Snooze": [
+    "Suspendre",
+    "Tunda"
+  ],
+  "15 minutes": [
+    "15 minutes",
+    "15 menit"
+  ],
+  "1 hour": [
+    "1 heure",
+    "1 jam"
+  ],
+  "Until tomorrow": [
+    "Jusqu’à demain",
+    "Sampai besok"
+  ],
+  "End presentation": [
+    "Fin de présentation",
+    "Akhiri presentasi"
+  ],
+  "Presentation mode": [
+    "Présentation",
+    "Mode presentasi"
+  ],
+  "Enter a domain such as example.com": [
+    "Entrez un domaine comme example.com",
+    "Masukkan domain seperti example.com"
+  ],
+  "Already excluded": [
+    "Déjà exclu",
+    "Sudah dikecualikan"
+  ],
+  "Reminder status": [
+    "État des rappels",
+    "Status pengingat"
+  ],
+  "Smart quiet mode": [
+    "Silence intelligent",
+    "Mode senyap pintar"
+  ],
+  "Pause while typing": [
+    "Pause pendant la saisie",
+    "Jeda saat mengetik"
+  ],
+  "Resume after inactivity": [
+    "Reprise après inactivité",
+    "Lanjutkan setelah tidak aktif"
+  ],
+  "Pause during videos": [
+    "Pause pendant les vidéos",
+    "Jeda saat video diputar"
+  ],
+  "Pause while sharing a browser screen": [
+    "Pause pendant le partage d’écran",
+    "Jeda saat berbagi layar"
+  ],
+  "For desktop meetings, turn on Presentation mode before sharing.": [
+    "Activez le mode présentation avant de partager votre bureau.",
+    "Aktifkan mode presentasi sebelum berbagi layar desktop."
+  ],
+  "Excluded websites": [
+    "Sites exclus",
+    "Situs dikecualikan"
+  ],
+  "A domain includes its subdomains.": [
+    "Les sous-domaines sont inclus.",
+    "Termasuk subdomain."
+  ],
+  "Add": [
+    "Ajouter",
+    "Tambah"
+  ],
+  "Remove": [
+    "Retirer",
+    "Hapus"
+  ],
+  "Keyboard shortcuts": [
+    "Raccourcis clavier",
+    "Pintasan papan ketik"
+  ],
+  "Enable shortcuts": [
+    "Activer les raccourcis",
+    "Aktifkan pintasan"
+  ],
+  "Hide reminder": [
+    "Masquer",
+    "Sembunyikan"
+  ],
+  "Show now": [
+    "Afficher",
+    "Tampilkan sekarang"
+  ],
+  "Pause or resume": [
+    "Pause ou reprise",
+    "Jeda atau lanjutkan"
+  ],
+  "Unassigned": [
+    "Non attribué",
+    "Belum diatur"
+  ],
+  "Customize shortcuts": [
+    "Modifier les raccourcis",
+    "Ubah pintasan"
+  ],
+  "Settings backup": [
+    "Sauvegarde",
+    "Cadangan pengaturan"
+  ],
+  "Includes location, personal adhkar and preferences. Chrome manages shortcut keys separately.": [
+    "Inclut le lieu, les adhkar et les préférences. Les raccourcis sont gérés séparément.",
+    "Termasuk lokasi, zikir pribadi, dan preferensi. Pintasan dikelola terpisah."
+  ],
+  "Export JSON": [
+    "Exporter JSON",
+    "Ekspor JSON"
+  ],
+  "Import JSON": [
+    "Importer JSON",
+    "Impor JSON"
+  ],
+  "Invalid backup. Choose a DikrCursor JSON file.": [
+    "Choisissez un fichier JSON DikrCursor valide.",
+    "Pilih berkas JSON DikrCursor yang valid."
+  ],
+  "Quran selection": [
+    "Sélection du Coran",
+    "Pilihan Al-Quran"
+  ],
+  "Surah, verse text or 2:255": [
+    "Sourate, texte ou 2:255",
+    "Surah, teks atau 2:255"
+  ],
+  "Select all": [
+    "Tout choisir",
+    "Pilih semua"
+  ],
+  "Clear": [
+    "Effacer",
+    "Bersihkan"
+  ],
+  "Selected only": [
+    "Sélection uniquement",
+    "Hanya pilihan"
+  ],
+  "No matches": [
+    "Aucun résultat",
+    "Tidak ada hasil"
+  ],
+  "Text license": [
+    "Licence du texte",
+    "Lisensi teks"
+  ],
+  "Dhikr": [
+    "Dhikr",
+    "Zikir"
+  ],
+  "Salah": [
+    "Prière",
+    "Salat"
+  ],
+  "Ready": [
+    "Prêt",
+    "Siap"
+  ],
+  "Open a supported website": [
+    "Ouvrez un site compatible",
+    "Buka situs yang didukung"
+  ],
+  "Reminders off": [
+    "Rappels désactivés",
+    "Pengingat mati"
+  ],
+  "Snoozed until": [
+    "Suspendu jusqu’à",
+    "Ditunda sampai"
+  ],
+  "Screen sharing": [
+    "Partage d’écran",
+    "Berbagi layar"
+  ],
+  "Website excluded": [
+    "Site exclu",
+    "Situs dikecualikan"
+  ],
+  "Full screen": [
+    "Plein écran",
+    "Layar penuh"
+  ],
+  "Typing": [
+    "Saisie",
+    "Mengetik"
+  ],
+  "Video playing": [
+    "Lecture vidéo",
+    "Video diputar"
+  ],
+  "No reminders enabled": [
+    "Aucun rappel actif",
+    "Tidak ada pengingat"
+  ],
+  "Showing": [
+    "Affichage",
+    "Ditampilkan"
+  ],
+  "Between reminders": [
+    "Entre deux rappels",
+    "Jeda pengingat"
+  ],
+  "Search adhkar": [
+    "Rechercher un dhikr",
+    "Cari zikir"
+  ],
+  "Adhkar": [
+    "Adhkar",
+    "Zikir"
+  ]
+}

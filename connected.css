@@ -1,0 +1,609 @@
+/* Settings shell: the three reminder types share one workspace. */
+html .options.connected:not(.wizard) section {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 1.25vw, 24px);
+  padding-top: 16px;
+  max-width: 1660px;
+  margin: 0 auto;
+}
+html .options.connected:not(.wizard) section > * {
+  grid-column: 1;
+  min-width: 0;
+}
+html .options.connected:not(.wizard) section > nav {
+  position: static;
+  grid-row: auto;
+  flex-direction: row;
+  padding: 5px;
+  align-items: stretch;
+  gap: 4px;
+  overflow: visible;
+}
+html .options.connected:not(.wizard) section > nav button {
+  flex: 1 1 auto;
+  width: auto;
+  padding: 10px 12px;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+}
+html .connected .overviewHero {
+  min-height: 0;
+  padding: clamp(20px, 1.9vw, 34px) clamp(20px, 2.35vw, 38px);
+}
+html .overviewHero > div {
+  max-width: 55%;
+}
+html .overviewHero h2 {
+  max-width: none;
+}
+.overviewHero p {
+  font-size: 1em;
+  color: #fff;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+html .connected .reminderCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+html[data-theme] .options.connected .reminderCards button {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 22px);
+  min-width: 0;
+  text-align: start;
+  justify-content: flex-start;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--primary);
+  padding: 12px 16px;
+}
+html[data-theme] .options.connected .reminderCards button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--pale);
+}
+html .connected .reminderCards button:hover {
+  background: color-mix(in srgb, var(--surface), var(--pale) 65%);
+}
+.reminderCards .choiceArt {
+  display: block;
+  flex: none;
+  width: clamp(74px, 6.6vw, 116px);
+  aspect-ratio: 1.15;
+  background: var(--pale);
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--accent);
+}
+.reminderCards b {
+  display: block;
+  font-size: 1.22em;
+  line-height: 1.4;
+  color: var(--accent);
+}
+.reminderCards small {
+  display: block;
+  line-height: 1.5;
+  color: var(--primary);
+  font-weight: 450;
+  overflow-wrap: anywhere;
+  font-size: 0.89em;
+}
+html[data-theme="dark"] .reminderCards {
+  --bead-shadow: #392862;
+  --bead: #997be1;
+  --bead-light: #ece0ff;
+  --dome: #7c66b8;
+  --dome-shadow: #49337b;
+}
+html[data-theme="clay"] .reminderCards {
+  --bead-shadow: #783248;
+  --bead: #b55068;
+  --bead-light: #ffd0cf;
+  --dome: #bc5e3d;
+  --dome-shadow: #873e2c;
+}
+html .options.connected:not(.wizard) section .category {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  align-items: start;
+}
+html .options.connected .category article {
+  min-width: 0;
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+html
+  .options.connected:not(.wizard)
+  .category
+  article:first-child
+  > label:first-child {
+  color: var(--primary);
+  min-height: 36px;
+  padding: 0;
+  font-size: 1.3em;
+}
+.connectedTabs,
+.connected .category .segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 5px;
+  gap: 4px;
+  margin: 16px 0;
+  background: var(--field);
+  border-radius: 14px;
+}
+.connected .category .segments {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 10px 0 14px;
+}
+html[data-theme]
+  .options.connected
+  .category
+  article
+  :is(.connectedTabs, .segments)
+  button {
+  color: var(--muted);
+  background: transparent;
+  min-width: 0;
+  padding: 10px 4px;
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: 10px;
+}
+html[data-theme]
+  .options.connected
+  .category
+  article
+  :is(.connectedTabs, .segments)
+  button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 6px #09172018;
+}
+html .connected .category article .connectedTabs button:hover,
+html .connected .category .segments button:hover {
+  color: var(--accent);
+}
+html .options.connected .category .picker .library {
+  background: var(--surface);
+}
+html .connected .category .previewActions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+html .connected .category .previewActions button {
+  font-size: 0.9em;
+  min-height: 40px;
+}
+html .connected .category .scaleControl input {
+  max-width: 45%;
+}
+html .connected .category .scaleControl {
+  flex-wrap: wrap;
+}
+html .connected .category .layouts {
+  margin-block: 10px;
+}
+html .connected .category .picker .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html .connected .picker .row input {
+  min-width: 0;
+  flex: 1 1 100px;
+}
+html .connected .category .duration {
+  margin-block: 12px;
+}
+html .options.connected:not(.wizard) .category article.livePanel:last-child {
+  background: var(--surface);
+  position: sticky;
+  top: 16px;
+  color: var(--primary);
+}
+.livePanel .previewHead {
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+.previewButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html .options.connected .livePanel .previewHead button {
+  padding: 8px 12px;
+  min-height: 36px;
+  background: var(--field);
+  color: var(--primary);
+}
+html .connected .livePanel .previewHead button:hover {
+  background: var(--pale);
+  color: var(--accent);
+}
+.pageMock {
+  display: none;
+}
+html .options.connected .livePanel .cursorStage {
+  height: clamp(295px, 39vh, 480px);
+  margin: 16px 0 12px;
+  background: #e4efe9;
+  background: linear-gradient(
+    137deg,
+    #f2f4ed,
+    color-mix(in srgb, var(--accent) 12%, #eff5f3)
+  );
+}
+html .options.connected .livePanel[data-paper="dark"] .cursorStage {
+  background: linear-gradient(130deg, #141c2b, #293249);
+}
+.connected .livePanel .cursorStage:after {
+  content: none;
+}
+.connected .pageMock {
+  display: block;
+  position: absolute;
+  inset: 10% 9% 0;
+  overflow: hidden;
+  background: #ffffffad;
+  border-radius: 16px 16px 0 0;
+  padding: 8% 7% 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.connected .pageMock i {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 17px;
+  border-radius: 9px;
+  background: #789d932b;
+}
+.connected .pageMock i:first-child {
+  width: 54%;
+  height: 16px;
+  margin-bottom: 28px;
+}
+.connected .pageMock i:nth-child(4n) {
+  width: 65%;
+  margin-bottom: 28px;
+}
+.connected [data-paper="dark"] .pageMock {
+  background: #ffffff0c;
+}
+.connected [data-paper="dark"] .pageMock i {
+  background: #b6cbec1c;
+}
+html .connected .livePanel .previewText {
+  max-height: clamp(150px, 24vh, 315px);
+}
+html .connected .livePanel > small {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.previewSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 0.92em;
+  color: var(--muted);
+}
+.previewSummary span:first-child {
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--pale);
+  font-weight: 600;
+}
+@media (max-width: 1119px) {
+  html .options.connected:not(.wizard) section > nav {
+    padding: 0;
+  }
+  html .connected .reminderCards button {
+    gap: 8px;
+  }
+  .reminderCards .choiceArt {
+    width: 62px;
+  }
+  html .options.connected:not(.wizard) section .category {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  html .options.connected:not(.wizard) section .category {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html .options.connected:not(.wizard) .category article.livePanel:last-child {
+    position: static;
+  }
+  html .options.connected .livePanel .cursorStage {
+    height: clamp(228px, 32vh, 320px);
+  }
+  html .connected .livePanel .previewText {
+    max-height: clamp(100px, 17vh, 170px);
+  }
+  html[data-theme] .options.connected .reminderCards button {
+    padding: 12px;
+    gap: 8px;
+  }
+  .reminderCards .choiceArt {
+    width: 54px;
+  }
+  .reminderCards small + small {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  html .connected .reminderCards {
+    gap: 8px;
+  }
+  html[data-theme] .options.connected .reminderCards button {
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+    padding: 9px 4px;
+    border-radius: 15px;
+    gap: 5px;
+  }
+  .reminderCards .choiceArt {
+    width: min(70%, 74px);
+  }
+  .reminderCards b {
+    font-size: 1.02em;
+  }
+  .reminderCards small {
+    font-size: 0.8em;
+  }
+  html .connected .overviewHero {
+    padding: 18px 14px;
+  }
+
+  html .connected .overviewHero p {
+    font-size: 0.9em;
+  }
+  html .connected .overviewHero p span {
+    display: block;
+  }
+  .connected .category .segments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html .connected .category .connectedTabs {
+    padding: 3px;
+    gap: 2px;
+  }
+  html[data-theme] .options.connected .category article .connectedTabs button {
+    font-size: 0.88em;
+  }
+  html .connected .category .layouts {
+    flex-wrap: wrap;
+  }
+  html .connected .category .previewActions button {
+    flex: auto;
+  }
+  .connected .previewButtons {
+    gap: 4px;
+  }
+  html .options.connected .livePanel .previewHead button {
+    padding: 8px;
+    font-size: 0.8em;
+  }
+}
+
+/* Keep the shape visible before the user changes frames. */
+html .connected .category .segments button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+}
+.connected .segments [data-frame]::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 22px;
+  border: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center/15px 2px
+    no-repeat;
+}
+.connected .segments [data-frame="bubble"]::before {
+  border-radius: 3px 10px 10px;
+}
+.connected .segments [data-frame="arch"]::before {
+  border-radius: 50% 50% 4px 4px;
+}
+.connected .segments [data-frame="page"]::before {
+  border-radius: 4px;
+  border-inline-start-width: 5px;
+}
+html .options.connected .category article > label.scaleControl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(76px, 1.35fr) 4.5em;
+  gap: 10px;
+}
+html .connected .category article label.scaleControl input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+.connected .scaleControl output {
+  text-align: end;
+}
+.colorRow,
+.colorRow > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.colorRow {
+  justify-content: space-between;
+  padding-block: 8px;
+}
+.colorRow > div {
+  margin-inline-start: auto;
+  gap: 10px;
+}
+html .options .category .colorChoice {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  padding: 0;
+  border: 1px solid #667e8d55;
+}
+html .options .category .colorChoice[aria-pressed="true"] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+html .options .category .colorRow input[type="color"] {
+  margin-inline-start: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+html .connected .livePanel .previewToggle {
+  display: none;
+}
+
+html .connected .overviewHero .scene {
+  background: var(--hero);
+}
+@media (max-width: 900px) {
+  html .options.connected:not(.wizard) .category .livePanel {
+    grid-row: 1;
+  }
+  html .connected .livePanel .previewToggle {
+    display: inline-flex;
+  }
+  html .connected .livePanel .previewButtons {
+    margin-inline-start: auto;
+  }
+  html .connected .livePanel[data-collapsed="true"] > :not(.previewHead),
+  html .connected .livePanel[data-collapsed="true"] .previewButtons,
+  html .connected .livePanel > small {
+    display: none;
+  }
+  html .connected .livePanel .previewHead {
+    justify-content: flex-start;
+  }
+  html .connected .livePanel .cursorStage {
+    height: clamp(178px, 26vh, 248px);
+  }
+  html .connected .livePanel .previewText {
+    max-height: clamp(76px, 12vh, 150px);
+  }
+  html .connected .category article .segments button {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 680px) {
+  html .connected .livePanel .previewButtons {
+    width: 100%;
+    margin: 0;
+  }
+  html .connected .livePanel .previewButtons button {
+    flex: auto;
+  }
+  html .connected .livePanel .previewHead {
+    justify-content: space-between;
+  }
+  html .connected .livePanel .previewSummary {
+    font-size: 0.85em;
+    gap: 4px;
+  }
+  html .options.connected .category article > label.scaleControl {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  html .options.connected .category article > label.scaleControl input {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  html .connected .reminderCards small {
+    overflow-wrap: anywhere;
+  }
+  html .connected .previewHead {
+    padding: 0;
+  }
+  html .connected .saveRow[data-dirty="true"] span {
+    display: none;
+  }
+  html .connected .overviewHero p span {
+    display: inline;
+  }
+}
+
+html .connected .category .segments button[data-frame="auto"]::before {
+  display: none;
+}
+html .connected .overviewHero > div {
+  max-width: 52%;
+}
+html .connected .category .segments button[data-frame="auto"] {
+  justify-content: center;
+}
+html .options.connected .category .segments button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+html .options.connected .category article:first-child {
+  scroll-margin-top: 14px;
+}
+html .options.connected .saveRow .issueLink {
+  margin-inline-end: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: normal;
+}
+html .connected .saveRow {
+  flex-wrap: wrap;
+}
+html .connected .colorRow input[type="color"] {
+  outline: 1px solid var(--inactive);
+  outline-offset: 1px;
+}
+html .connected .colorRow input[type="color"]:focus-visible {
+  outline: 3px solid var(--focus);
+}
+html .connected .category article .segments button {
+  line-height: 1.4;
+}
+html .connected .category article .scaleControl output {
+  font-variant-numeric: tabular-nums;
+}
+html .connected .previewButtons button:focus-visible {
+  outline-color: var(--focus);
+}
+@media (max-width: 480px) {
+  html .options.connected .saveRow .issueLink {
+    width: 100%;
+  }
+  html .options.connected .category article .connectedTabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  html[data-theme] .options.connected .category article .connectedTabs button {
+    flex: 1 1 28%;
+    padding: 9px 3px;
+  }
+  html[dir="rtl"] .options.connected .category article .connectedTabs button {
+    min-width: min(4.25em, 100%);
+    font-size: 0.83em;
+  }
+  html .connected .reminderCards small {
+    font-size: clamp(11px, 0.78em, 15px);
+  }
+  html .connected .overviewHero .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--hero), transparent 68%);
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-naskh-arabic": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chrome": "^0.3.10",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "adhan": "^4.4.6",
+    "cities.json": "^1.1.67",
+    "city-timezones": "^1.3.4",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "tz-lookup": "^6.1.25",
+    "wxt": "^0.21.5"
+  },
+  "type": "module",
+  "name": "dikrcursor",
+  "version": "1.0.9",
+  "private": true,
+  "scripts": {
+    "build": "wxt build",
+    "check": "wxt prepare && tsc --noEmit",
+    "zip": "wxt zip",
+    "mobile": "node mobile/build.mjs",
+    "edge": "wxt zip -b edge",
+    "firefox": "wxt zip -b firefox --mv3"
+  }
+}
