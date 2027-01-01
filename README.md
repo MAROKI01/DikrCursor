@@ -1,35 +1,35 @@
 <p align="center">
-  <img src="public/qalam-soft.svg" width="96" height="96" alt="DikrCursor Qalam Soft logo">
+  <img src="public/wainqall.svg" width="96" height="96" alt="WaInQall Qalam Q logo">
 </p>
 
-<h1 align="center">DikrCursor</h1>
+<h1 align="center">WaInQall</h1>
 
-<h2 align="center" dir="rtl" lang="ar">﴿ فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ ﴾</h2>
-<p align="center" dir="rtl" lang="ar">سورة البقرة · الآية ١٥٢</p>
+<h2 align="center" dir="rtl" lang="ar">وَإِنْ قَلَّ</h2>
+<p align="center">A little, every day. · <a href="https://sunnah.com/bukhari:6464">Sahih al-Bukhari 6464</a></p>
 
 <p align="center">
   Dhikr, prayer times and Quran verses beside your cursor.<br>
-  <strong>Latest release · v1.0.10</strong><br>
-  <a href="https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.10/dikrcursor-1.0.10-chrome.zip"><strong>Download for Chrome</strong></a> ·
+  <strong>WaInQall 1.1.0 · Previously DikrCursor</strong><br>
+  <a href="https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.10/dikrcursor-1.0.10-chrome.zip"><strong>Previous release · v1.0.10</strong></a> ·
   <a href="#install-in-chrome">Installation</a> ·
-  <a href="#floating-reminders-in-v1010">Screenshots</a> ·
-  <a href="https://github.com/MAROKI01/DikrCursor/releases/tag/v1.0.10">Release notes</a> ·
+  <a href="#themes">Screenshots</a> ·
+  <a href="https://github.com/MAROKI01/DikrCursor/releases/tag/v1.0.10">Previous release notes</a> ·
   <a href="https://github.com/MAROKI01/DikrCursor/issues/new?template=feedback.yml">Send feedback</a>
 </p>
 
 ## Install in Chrome
 
-1. Download [dikrcursor-1.0.10-chrome.zip](https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.10/dikrcursor-1.0.10-chrome.zip) from the release assets. The **Source code** archives require a separate build.
+1. For WaInQall, build the ZIP using the development instructions below. For the previously published release, download [dikrcursor-1.0.10-chrome.zip](https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.10/dikrcursor-1.0.10-chrome.zip) from the release assets. The **Source code** archives require a separate build.
 2. Extract the ZIP into a folder you plan to keep.
 3. Open `chrome://extensions` in desktop Chrome and turn on **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
-5. Choose your reminders, set your prayer location if using Salah, and finish setup. Pin DikrCursor from Chrome’s **Extensions** menu for quick access.
+5. Choose your reminders, set your prayer location if using Salah, and finish setup. Pin WaInQall from Chrome’s **Extensions** menu for quick access.
 
 **Try it now.** Open a regular website, refresh it if it was already open, and press **Alt + Shift + Y** to request a reminder. Chrome’s internal pages and the Chrome Web Store restrict extensions. If the shortcut is unavailable, check `chrome://extensions/shortcuts`.
 
-To update, replace the files in the same folder with the new release and click **Reload** on DikrCursor’s extension card.
+To update, replace the files in the same folder with the new release and click **Reload** on WaInQall’s extension card.
 
-## Floating reminders in v1.0.10
+## Floating reminders
 
 Open **Settings → Reminders**, choose **Dhikr**, **Salah** or **Ayah**, then open **Floating card**. Each reminder remembers its own countdown style, color, thickness, direction and position.
 
@@ -46,7 +46,10 @@ The **cursor** is shared across reminders. Keep your system pointer or try Olive
 | Mint Valley | Midnight Gold | Atlas Clay |
 | :---: | :---: | :---: |
 | ![Mint Valley prayer times](docs/screenshots/mint-valley-popup.png) | ![Midnight Gold prayer times](docs/screenshots/midnight-gold-popup.png) | ![Atlas Clay prayer times](docs/screenshots/atlas-clay-popup.png) |
+| [Mobile companion](docs/screenshots/light-mobile.png) | [Mobile companion](docs/screenshots/dark-mobile.png) | [Mobile companion](docs/screenshots/clay-mobile.png) |
 | [Dhikr card design](docs/screenshots/mint-valley.png) | [Salah settings](docs/screenshots/midnight-gold.png) | [Ayah timing](docs/screenshots/atlas-clay.png) |
+
+[Watch the 18-second introduction](landing/WaInQall.mp4)
 
 ## What you can do
 
@@ -69,7 +72,7 @@ Reports are public. Please omit personal details, precise locations, private not
 
 ## Privacy and permissions
 
-DikrCursor uses website access to display the floating card on supported pages. You can enter a city manually instead of granting location access. Journal entries and counts stay in the local browser profile. Anyone with access to that profile can read them.
+WaInQall uses website access to display the floating card on supported pages. You can enter a city manually instead of granting location access. Journal entries and counts stay in the local browser profile. Anyone with access to that profile can read them.
 
 ## Development
 
@@ -79,8 +82,11 @@ Use Node.js 24 and npm. From the repository root, run
 npm ci
 npm run check
 node tests/snapshot.test.mjs
-npm run build
+npm run zip
+npm run landing
 ```
+
+The WaInQall ZIP is in `.output/`. Open `.output/landing/index.html` for the landing page.
 
 Load `.output/chrome-mv3` using **Load unpacked**. Use `npm run zip`, `npm run edge` or `npm run firefox` to package the extension. For the mobile companion, run `npm run mobile` and serve `.output/mobile` over localhost or HTTPS for offline support.
 
@@ -94,6 +100,7 @@ Load `.output/chrome-mv3` using **Load unpacked**. Use `npm run zip`, `npm run e
 | `src/data/` | Quran, translations, adhkar and interface strings |
 | `src/styles/` | Shared styles, themes and settings layouts |
 | `public/` | Logo, extension icons and city database |
+| `landing/` | Product page, interactive demo and reel |
 | `mobile/` | Offline mobile companion and build script |
 | `tests/` | Automated checks |
 

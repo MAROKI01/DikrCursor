@@ -1,18 +1,45 @@
+import { useId } from "react";
 export function Brand() {
+  const id = useId();
   return (
     <svg
-      aria-hidden="true"
-      className="brandMark"
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 64 64"
+      viewBox="0 0 100 100"
+      className="brandMark"
+      aria-hidden="true"
     >
-      <path
-        fill="var(--brand-body,#075342)"
-        d="M22 20C36 25 53 37 54 45L51 53C37 60 12 64 7 53Q4 47 10 37C7 52 30 49 45 43Q36 36 15 31Z"
+      <defs>
+        <mask
+          id={id}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="100"
+          height="100"
+        >
+          <rect width="100" height="100" fill="white" />
+          <path
+            d="M52 54Q51 50 55 51L93 63Q97 65 93 67Q72 71 68 92Q66 97 64 93Z"
+            fill="black"
+            stroke="black"
+            strokeWidth="12.0"
+            strokeLinejoin="round"
+          />
+          <path fill="black" d="M59 59L100 73V100H73Z" />
+        </mask>
+      </defs>
+      <circle
+        cx="48"
+        cy="48"
+        r="31.0"
+        fill="none"
+        stroke="var(--brand-body,#075342)"
+        strokeWidth="16"
+        mask={`url(#${id})`}
       />
       <path
         fill="var(--brand-dot,#118765)"
-        d="M24 4Q23 1 26 2L45 9Q48 11 44 12Q36 12 35 19Q34 23 32 20Z"
+        d="M52 54Q51 50 55 51L93 63Q97 65 93 67Q72 71 68 92Q66 97 64 93Z"
       />
     </svg>
   );

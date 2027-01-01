@@ -61,7 +61,7 @@ export function PracticeSettings({
     try {
       if (action === "send") {
         const data = JSON.stringify({
-          format: "DikrCursor/1",
+          format: "WaInQall/1",
           prefs: s,
           textSize: size,
         });

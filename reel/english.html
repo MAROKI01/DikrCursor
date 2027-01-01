@@ -1,0 +1,166 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(../.output/landing/arabic.woff2);font-weight:100 900}
+@font-face{font-family:N;src:url(../.output/landing/naskh.woff2);font-weight:100 900}
+@font-face{font-family:I;src:url(../.output/landing/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font:550 24px A;color:#063f33;background:#dff2e5}
+#night{position:absolute;inset:0;background:linear-gradient(#0d1835 10%,#303765 63%,#b87767)}
+.scene{position:absolute;bottom:-3px;left:-18px;width:756px}
+.wide .scene{width:1320px;bottom:-6px;transform-origin:50% 100%}
+#brand{display:flex;gap:11px;align-items:center;position:absolute;top:71px;width:100%;justify-content:center;font:780 34px I;letter-spacing:-1.7px}
+#brand img{width:49px}.wide #brand{top:54px;right:89px;width:auto;font-size:28px}.wide #brand img{width:42px}
+#head{position:absolute;direction:rtl;top:151px;width:100%;font-size:60px;line-height:1.56;text-align:center;font-weight:790}
+#head span{display:inline-block}#head em{display:block;font:650 82px/1.43 N;color:#087353}
+.wide #head{top:216px;right:86px;width:510px;text-align:right;font-size:50px}.wide #head em{font-size:71px}
+#stage{position:absolute;left:0;top:411px;width:720px;height:600px}
+.wide #stage{top:42px;left:8px}
+#phone{position:absolute;left:188px;top:0;width:344px;height:608px;border:10px solid #113630;overflow:hidden;background:#143d36;border-radius:56px;box-shadow:0 32px 44px #0b49373b}
+#phone:after{content:'';background:#113630;position:absolute;width:91px;height:23px;left:117px;top:12px;border-radius:30px}
+#touch{position:absolute;width:48px;height:48px;border-radius:50%;background:#fff6;border:3px solid white;box-shadow:0 0 14px #0003}
+.lock{position:absolute;inset:0;background:linear-gradient(#aceddb,#ffeac3);text-align:center;padding-top:85px;font-size:22px}
+.clock{font:710 80px I;letter-spacing:-4px}
+.notice{margin:41px 19px;padding:22px;background:#ffffffe0;border-radius:26px;direction:rtl;font-size:24px}
+.notice img{width:35px;vertical-align:middle;margin-left:9px}
+.browser,.sheet{position:absolute;background:#fffef9;box-shadow:0 22px 48px #052f363b;border-radius:26px;overflow:hidden}
+.browser{top:79px;left:45px;width:630px;height:425px}
+nav{display:flex;gap:8px;height:55px;background:#f1f4ee;align-items:center;padding:0 21px}
+nav i{background:#adc1b6;width:12px;height:12px;border-radius:50%}
+nav:after{content:'';margin-left:30px;width:410px;height:24px;background:white;border-radius:16px}
+#screen{position:relative;height:370px;overflow:hidden}
+#screen .lock{padding:56px 20px;text-align:right;background:linear-gradient(130deg,#82cfae,#fbebbd)}
+#screen .notice{width:315px;position:absolute;left:12px;top:78px;text-align:center}
+#screen .clock{margin:6px 24px}#screen .date{margin-right:30px}
+.clip{position:relative;overflow:hidden;color:white}
+.clip svg{position:absolute;top:0;left:0}
+.clip b{position:absolute;bottom:49px;right:27px;text-shadow:0 2px 8px #0006}
+.clip div{position:absolute;bottom:33px;left:25px;height:5px;border-radius:9px;background:white}
+.sheet{direction:rtl;padding:33px;left:90px;width:540px;top:135px;height:302px}
+.sheet b{font-size:32px}.sheet p{margin:9px 0;color:#607970;font-size:23px}
+.sheet button{position:absolute;left:31px;bottom:29px;border:none;background:#065642;padding:8px 36px;border-radius:48px;color:white;font:650 23px A}
+.sheet hr{border:0;background:#e3ece6;border-radius:10px;height:10px;margin:12px 0}
+.wide .sheet{left:63px;top:116px;height:365px;width:594px;padding:84px 35px 20px}
+.sheet nav{position:absolute;top:0;left:0;right:0;direction:ltr}
+#late,#miss,#end,#quote{position:absolute;text-align:center;top:130px;width:100%}
+#late{font:720 128px I;color:white;top:189px;letter-spacing:-6px}
+#miss{width:450px;left:135px;top:181px;background:#073d30;color:white;box-shadow:0 20px 43px #07162c55;border-radius:12px 39px 39px;padding:38px;font-size:37px}
+#miss small{display:block;font:500 23px I;color:#b3efd1;margin-top:12px}
+#quote{font:640 64px/1.65 N;top:193px}#quote small{display:block;font:580 26px A;margin-top:16px}
+#end{font:820 78px I;letter-spacing:-4px;top:108px}#end img{width:145px;margin-bottom:17px}
+#ui{position:absolute;box-shadow:0 22px 49px #0234233d}
+.ptr{position:absolute;width:67px;filter:drop-shadow(0 6px 6px #123e3e40)}
+#ring{position:absolute;border-radius:50%;width:100px;height:100px;border:4px solid white}
+body{font-family:I,A}
+#head,.wide #head{direction:ltr;letter-spacing:-.055em;line-height:1.12;font-weight:700;text-align:center}
+#head{top:176px}.wide #head{top:244px;right:60px;width:530px}
+#head em,.wide #head em{font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.048em;line-height:1.2}
+.wide #brand{right:60px;width:530px}
+.sheet,.notice{direction:ltr}
+.sheet button,#quote small{font-family:I}
+.sheet button{padding:15px 36px}
+.notice{font-size:21px}.notice img{margin:0 10px 0 0}
+#quote small{margin-top:28px;font-size:22px}
+#end small{display:block;font:600 29px I;letter-spacing:-1px;margin-top:20px}
+#head em:lang(ar){font-family:N;letter-spacing:0;font-style:normal;direction:rtl}</style>
+<div id="night"></div><div id="art"></div>
+<div id="brand"><img src="../public/wainqall.svg">WaInQall</div>
+<div id="head"></div>
+<div id="stage"><div id="intro"></div><div id="tasks"></div>
+<div id="late"></div>
+<div id="miss" dir="ltr">Morning adhkar<small>08:30</small></div>
+<div id="quote" dir="rtl">أَدْوَمُهَا وَإِنْ قَلَّ<small>Sahih al-Bukhari 6465</small></div>
+<div id="end"><img src="../public/wainqall.svg"><br>WaInQall</div>
+<div id="reading"></div><img id="ui"><div id="mouse"></div><div id="ring"></div>
+</div>
+<script>
+const wide=innerWidth>800
+document.body.classList.toggle('wide',wide)
+const $=s=>document.querySelector(s)
+const cues=[[0,'I only opened','my phone'],[1.12,'to check','the time.'],[2.25,'One','video.'],[3.28,'Then','another.'],[4.43,'I kept','scrolling.'],[5.69,'Twenty minutes','gone!'],[7.09,'Back to','work.'],[8.15,'One more','email.'],[9.19,'One more','meeting.'],[10.19,'One more','task.'],[11.64,'By the time','I looked up,'],[13.16,'it was already','dark.'],[14.52,'And my morning','adhkar?'],[16,'Still on','my list.'],[18.15,'So I put','a reminder'],[19.54,'where my eyes','already go.'],[21.4,'Right beside','my cursor.'],[22.91,'A few words','of dhikr.'],[24.32,'A prayer','time.'],[25.36,'An','ayah.'],[26.91,'When the Prophet,','peace be upon him,'],[28.52,'was asked which','deeds Allah loves most,'],[31.04,'he replied,',''],[31.92,'the most','consistent,'],[33.34,'even if','small.'],[35.64,'Tomorrow,',''],[36.34,'when I check','the time,'],[37.7,'I’ll take','a moment'],[38.61,'to remember','Allah.'],[40.1,'','وَإِنْ قَلَّ'],[41.4,'A little,','every day.']]
+const marks=[[0,0],[2.25,2.86],[3.28,4.45],[4.43,5.61],[5.69,7.27],[7.09,9.07],[8.15,10.27],[9.19,11.53],[10.19,12.75],[11.64,14.24],[13.16,16.04],[14.52,17.69],[16,19.15],[18.15,21.49],[19.54,23.56],[21.4,25.4],[22.91,27.14],[24.32,28.38],[25.36,29.52],[26.91,31.1],[35.64,38.64],[37.7,41.02],[40.1,43.34],[43.4,46.6]]
+const nav='<nav><i></i><i></i><i></i></nav>'
+const lock='<div class="lock"><div class="date">Monday morning</div><div class="clock">08:30</div><div class="notice"><img src="../public/wainqall.svg"><span>Morning adhkar</span></div></div>'
+const cw=wide?630:324,ch=wide?370:588
+const clips=['The coast','Sunset','A mountain walk','In the valley','On the road','Daybreak'].map((v,j)=>`<div class="clip" style="width:${cw}px;height:${ch}px"><svg viewBox="0 0 640 540" width="${cw}" height="${ch}" preserveAspectRatio="xMidYMid slice"><rect width="640" height="540" fill="${['#8ac3cd','#ec996c','#55729f','#93ccab','#e5b887','#94cdd4'][j]}"/><circle cx="${j%2?246:382}" cy="174" r="85" fill="#fff1bf"/><path fill="#3b6972" d="M-10 306L188 109L335 286L453 171L660 310V550H0Z"/><path fill="#104d47" d="M0 263Q125 390 335 304T660 293V550H0Z"/><path fill="#367e7b" d="M0 368H650V540H0Z"/><path d="M205 401h121m-70 25h157m-80 25h82" stroke="#e3eed9" stroke-width="4" opacity=".7"/><path stroke="#173f45" stroke-width="4" fill="none" d="M250 110q14 -4 22 8q6 -15 22 -14M300 72q12 -5 20 6q5 -12 19 -10"/></svg><b>${v}　▶</b><div></div></div>`).join('')
+intro.innerHTML=wide?'<div class="browser">'+nav+'<div id="screen"><div id="feed">'+clips+'</div>'+lock+'</div></div>':'<div id="phone"><div id="feed">'+clips+'</div>'+lock+'<div id="touch"></div></div>'
+tasks.innerHTML=[['New message','The designs are ready for review.','Send'],['Team meeting','Design review · Now','Join'],['Today’s tasks','Update the timeline','Done']].map(([a,b,c])=>'<div class="sheet">'+(wide?nav:'')+'<b>'+a+'</b><p>'+b+'</p><hr><hr style="width:68%;margin-right:auto"><button>'+c+'</button></div>').join('')
+reading.innerHTML='<div class="browser">'+nav+'<div style="padding:30px 40px" id="lines">'+Array.from({length:18},(_,i)=>'<div style="margin:16px auto 0 0;background:#dbe8df;border-radius:9px;height:15px;width:'+(i%4===0?57:94)+'%"></div>').join('')+'</div></div>'
+const path=[[0,150,430],[2.55,340,283],[4.21,507,364],[6.86,475,213],[8.32,343,409],[10.79,157,410],[11.2,157,410],[11.72,477,266],[12.33,167,428],[12.55,167,428],[13.06,367,289],[13.67,145,427],[15.61,533,470],[21.7,533,470],[23.61,121,208],[24.8,253,303],[25.61,141,189],[27.99,106,237],[29.39,382,526],[30.52,593,357]]
+const c=[[0,[223,242,228]],[4,[255,238,200]],[6,[207,232,249]],[9,[212,245,218]],[11,[201,232,248]],[13,[255,235,191]],[21,[211,244,225]],[28,[255,237,185]],[29.3,[212,235,255]],[31,[217,243,225]]]
+window.draw=sec=>{
+const m=marks.findLastIndex(v=>v[0]<=sec),[l,r]=marks[m],[l2,r2]=marks[m+1]
+const t=r+(r2-r)*(sec-l)/(l2-l)
+const e=(a,b)=>{const p=Math.min(1,Math.max(0,(t-a)/(b-a)));return p*p*(3-2*p)}
+const show=(a,b,d=.28)=>e(a,a+d)*(1-e(b-d,b))
+const n=e(14.21,16.53)-e(21.8,24.53)
+night.style.opacity=n
+document.body.style.background='rgb('+c[0][1].map((x,i)=>c.slice(1).reduce((a,[u,b])=>a+(b[i]-a)*e(u,u+.72),x)).join(',')+')'
+$('.scene').style.transform='translateX('+Math.sin(t*.58)*14+'px)'
+$('.scene').style.filter='brightness('+(1-.45*n)+')'
+$('.scene>path').setAttribute('transform','translate('+(wide?470+110*Math.sin(.44*t):-239+(t*32+84)%760)+' '+(Math.sin(t*4)*6+(wide?87:227))+')')
+$('.scene>circle').setAttribute('cx',wide?880:366)
+$('.scene>circle').setAttribute('cy',wide?234+n*36:334+n*24)
+
+$('.scene>circle').setAttribute('fill',n>.55?'#fffbe3':'#ffe190')
+{const fade=(a,b)=>{const f=Math.max(0,Math.min(1,(sec-a)/(b-a)));return f*f*(3-2*f)};const j=cues.findLastIndex(v=>v[0]<=sec),[a,first,last]=cues[j],stop=cues[j+1]?.[0]??47
+const phrase=(str,wait)=>str.split(' ').map((w,i)=>{const p=fade(a+wait+i*.073,a+wait+i*.073+.25);return '<span style="opacity:'+p+';transform:translateY('+(1-p)*24+'px)">'+w+'</span>'}).join(' ')
+$('#head').style.fontSize=Math.min(wide?69:82,(wide?880:1100)/Math.max(first.length,1))+'px';$('#head').innerHTML=phrase(first,0)+'<em style="color:'+(n>.52?'#ffe19e':'#087353')+';font-size:'+Math.min(wide?87:99,(wide?1120:1390)/Math.max(last.length,1))+'px">'+phrase(last,j===30?.84:.14)+'</em>'
+if(j===29)$('#head em').lang='ar'
+$('#head').style.opacity=1-fade(stop-.12,stop)
+$('#head').style.color=brand.style.color=n>.52?'#ffffef':'#063f33'
+}
+brand.style.opacity=1-e(42.77,43.32)
+const back=e(38.26,38.96)
+intro.style.opacity=1-e(8.83,9.53)+back-e(42.61,43.47)
+$('.lock').style.opacity=1-e(2.53,3.09)+back
+$('.date').textContent=back?'Tuesday morning':'Monday morning'
+$('.notice span').textContent=t<40.99?'Morning adhkar':'سُبْحَانَ اللَّهِ'
+$('.notice').style.transform='scale('+(1+.09*Math.sin(e(40.91,41.84)*Math.PI))+')'
+const scroll=e(4.11,4.75)+e(5.32,5.96)+e(5.97,6.51)+e(6.51,6.99)+e(7.08,7.58)
+if(wide){
+ $('.browser').style.transform='perspective(1200px) rotateY('+(-9+Math.sin(t*1.7)*4)+'deg) rotate(-3deg)'
+ feed.style.display='flex';feed.style.width='3780px';feed.style.transform='translateX('+(-cw*scroll)+'px)'
+}else{
+ $('#phone').style.transform='perspective(1200px) rotateY('+(-10+Math.sin(t*1.75)*9)+'deg) rotate('+(-3+3*Math.sin(t*1.53))+'deg)'
+ feed.style.transform='translateY('+(-ch*scroll)+'px)'
+ const finger=scroll%1
+ touch.style.top=415-finger*260+'px';touch.style.left=238-35*finger+'px';touch.style.opacity=Math.sin(Math.PI*finger)
+}
+Array.from(feed.children).forEach((el,i)=>{el.lastChild.style.width=(cw-52)*e([2.83,4.36,5.65,6.25,6.73,7.39][i],[4.43,5.71,6.32,6.89,7.46,9.12][i])+'px';el.firstChild.style.transform='scale(1.19) translateX('+Math.sin(t*1.63+i)*17+'px)'})
+const starts=[8.84,11.23,12.48]
+document.querySelectorAll('.sheet').forEach((w,i)=>{
+const side=i%2?1:-1,p=e(starts[i],starts[i]+.59),depth=starts.slice(i+1).reduce((v,a)=>v+e(a,a+.56),0)
+w.style.opacity=p*(1-e(14+i*.14,14.54+i*.14))
+w.style.transform=wide?'perspective(1400px) translate('+((1-p)*415*side+side*depth*18)+'px,'+(-depth*31+Math.sin(t*2+i)*6)+'px) rotateY('+(side*6)+'deg) rotate('+side*(3+depth*3)+'deg)':'translateY('+((1-p)*390-depth*64)+'px) scale('+(1-depth*.067)+')'
+const click=[11,12.4,13.65][i]
+w.querySelector('button').style.transform='scale('+(1-.14*Math.exp(-(((t-click)/.09)**2)))+')'
+})
+let mins=540+Math.round(887*e(14.42,16.83))
+late.innerText=Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')
+late.style.opacity=show(14.63,17.74)
+miss.style.opacity=show(17.65,21.58,.45)
+miss.style.transform='translateY('+(46*(1-e(17.65,18.18)))+'px)'
+let x=150,y=430
+path.slice(1).forEach(([b,u,v],i)=>{const [a,c,d]=path[i],p=e(a,b);x+=(u-c)*p;y+=(v-d)*p+Math.sin(Math.PI*p)*((i%2?1:-1)*44)})
+const click=[2.55,11,12.4,13.65,29.39].filter(a=>t>=a).pop()??-1
+mouse.style.opacity=wide?1-e(30.46,31.09):show(21.49,31.09,.45)
+$('.ptr').style.transform='translate('+(x-5)+'px,'+(y-5)+'px) scale('+(1-.23*Math.exp(-(((t-click)/.09)**2)))+')'
+const q=e(click-.035,click+.34)
+ring.style.opacity=(1-q)*Number(mouse.style.opacity);ring.style.transform='translate('+(x-52)+'px,'+(y-52)+'px) scale('+q+')'
+reading.style.opacity=show(21.56,28.45,.49)
+reading.style.transform='rotate('+(-4+Math.sin(t*1.6)*1.7)+'deg) scale('+(wide?.99:.91)+')'
+lines.style.transform='translateY('+(-164*e(21.71,25.34))+'px)'
+reading.querySelector('nav').style.cssText='position:relative;z-index:1'
+const k=t<28.36?0:t<29.51?1:2
+const src='../.output/film/en'+['dhikr','salah','ayah'][k]+'.png'
+if(ui.getAttribute('src')!==src)ui.src=src
+ui.style.left=(k?150:Math.min(x,183)+67)+'px';ui.style.top=(k?13:y+39)+'px';ui.style.width=(k?420:402)+'px'
+ui.style.borderRadius=(k?26:44)+'px'
+ui.style.opacity=k===0?show(25.21,28.36,.28):k===1?show(28.36,29.51,.135):show(29.51,31.26,.18)
+ui.style.transform='scale('+(k?.96:.91+.09*e(25.21,25.77))+')'
+quote.style.opacity=show(31.13,38.76,.46)
+quote.style.transform='translateY('+(42*(1-e(31.13,32.07)))+'px)'
+$('#end').style.opacity=e(43.13,43.96)
+$('#end').style.transform='scale('+(.87+.13*e(43.13,44.13))+')'
+}
+</script>
+
+

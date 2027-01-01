@@ -99,9 +99,9 @@
     "Lire le verset du jour",
     "Baca ayat hari ini"
   ],
-  "Welcome to DikrCursor": [
-    "Bienvenue sur DikrCursor",
-    "Selamat datang di DikrCursor"
+  "Welcome to WaInQall": [
+    "Bienvenue sur WaInQall",
+    "Selamat datang di WaInQall"
   ],
   "Review your reminders": [
     "Vérifiez vos rappels",
@@ -683,9 +683,9 @@
     "Importer JSON",
     "Impor JSON"
   ],
-  "Invalid backup. Choose a DikrCursor JSON file.": [
-    "Choisissez un fichier JSON DikrCursor valide.",
-    "Pilih berkas JSON DikrCursor yang valid."
+  "Invalid backup. Choose a WaInQall JSON file.": [
+    "Choisissez un fichier JSON WaInQall valide.",
+    "Pilih berkas JSON WaInQall yang valid."
   ],
   "Quran selection": [
     "Sélection du Coran",

@@ -9,7 +9,13 @@ const result = await build({
   plugins: [tailwind()],
   build: { outDir: "../" + dir, emptyOutDir: false },
 });
-for (const file of ["app.webmanifest", "icon.svg"])
+for (const file of [
+  "app.webmanifest",
+  "icon.svg",
+  "apple-touch-icon.png",
+  "icon192.png",
+  "icon512.png",
+])
   fs.copyFileSync("mobile/" + file, dir + file);
 fs.writeFileSync(
   dir + "index.html",
@@ -22,6 +28,9 @@ const files = [
   "index.html",
   "app.webmanifest",
   "icon.svg",
+  "apple-touch-icon.png",
+  "icon192.png",
+  "icon512.png",
   ...[result]
     .flat()
     .flatMap((bundle) => bundle.output.map((asset) => asset.fileName))
@@ -29,8 +38,8 @@ const files = [
 ];
 fs.writeFileSync(
   dir + "sw.js",
-  `const key="dikrcursor-"+${Date.now()}
+  `const key="wainqall-"+${Date.now()}
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(${JSON.stringify(files)})))
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("dikrcursor-")&&k!==key).map(k=>caches.delete(k)))))
+self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith("wainqall-")||k.startsWith("dikrcursor-"))&&k!==key).map(k=>caches.delete(k)))))
 self.onfetch=e=>e.respondWith(caches.open(key).then(c=>c.match(e.request)).then(hit=>hit||fetch(e.request)))`,
 );

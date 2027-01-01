@@ -11,7 +11,7 @@ import texts from "../data/texts.json";
 import { CalculationMethod } from "adhan";
 
 function ensure(condition: unknown): asserts condition {
-  if (!condition) throw Error("Invalid DikrCursor backup");
+  if (!condition) throw Error("Invalid WaInQall backup");
 }
 function shape(value: unknown, example: unknown) {
   if (Array.isArray(example)) {
@@ -33,7 +33,7 @@ function validSelection(ids: number[], limit: number) {
 }
 export function parseBackup(json: string) {
   const file = JSON.parse(json);
-  ensure(file.format === "DikrCursor/1");
+  ensure(file.format === "WaInQall/1" || file.format === "DikrCursor/1");
   const s: Settings = upgrade(file.prefs);
   shape(s, defaults);
   ensure(
@@ -144,12 +144,12 @@ export function parseBackup(json: string) {
 }
 export function download(prefs: Settings, textSize: number) {
   const file = new Blob(
-    [JSON.stringify({ format: "DikrCursor/1", prefs, textSize })],
+    [JSON.stringify({ format: "WaInQall/1", prefs, textSize })],
     { type: "application/json" },
   );
   const link = document.createElement("a");
   link.href = URL.createObjectURL(file);
-  link.download = "DikrCursor-settings.json";
+  link.download = "WaInQall-settings.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 5000);
 }

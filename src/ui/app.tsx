@@ -680,7 +680,7 @@ function App({ initial }: { initial: Settings }) {
           <div className="row">
             <b className="popupBrand">
               <Brand />
-              {t("Prayer times", "مواقيت الصلاة")}
+              WaInQall
             </b>
             <button
               title={practiceTitle}
@@ -825,7 +825,7 @@ function App({ initial }: { initial: Settings }) {
   const cityError = p.enabled && !p.zone;
   const title =
     step === -1
-      ? t("Welcome to DikrCursor", "مرحبًا بك في DikrCursor")
+      ? t("Welcome to WaInQall", "مرحبًا بك في WaInQall")
       : step === 3
         ? t("Review your reminders", "راجع تذكيراتك")
         : step === 4
@@ -1353,7 +1353,7 @@ function App({ initial }: { initial: Settings }) {
         <div className="row">
           <b className="brand">
             <Brand />
-            DikrCursor
+            WaInQall
           </b>
           {wizard &&
             select(

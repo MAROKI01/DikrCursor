@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>WaInQall — A little, every day.</title>
+  <link rel="icon" href="wainqall.svg" /><style>
+    @font-face {
+      font-family: Inter;
+      src: url(./inter.woff2);
+    }
+    @font-face {
+      font-family: ArabicUI;
+      src: url(./arabic.woff2);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #103e32;
+      background: #fafbf5;
+      font:
+        16px Inter,
+        sans-serif;
+    }
+    a,
+    button {
+      color: inherit;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button {
+      border: none;
+      background: none;
+    }
+    header,
+    nav,
+    .brand,
+    .actions,
+    .switch,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: auto;
+      padding: 26px 6%;
+      font-size: 14px;
+      font-weight: 550;
+    }
+    .brand {
+      gap: 9px;
+      font-weight: 760;
+      letter-spacing: -1px;
+      font-size: 23px;
+    }
+    .brand svg {
+      width: 36px;
+      height: 36px;
+    }
+    nav a:hover,
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .btn {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      background: #075342;
+      color: white;
+      border-radius: 50px;
+      padding: 17px 24px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .btn:hover {
+      background: #177e61;
+    }
+    header .btn {
+      background: transparent;
+      color: #075342;
+      border: 1px solid;
+      padding: 12px 20px;
+      font-size: 14px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: 1440px;
+      margin: auto;
+      padding: 4vh 6% 7vh;
+      gap: 3vw;
+      min-height: 78vh;
+    }
+    h1,
+    h2 {
+      font-size: clamp(52px, 5.8vw, 94px);
+      letter-spacing: -0.069em;
+      line-height: 1.015;
+      margin: 20px 0 24px;
+      font-weight: 640;
+    }
+    em {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      color: #10815e;
+      font-size: 1.1em;
+    }
+    p {
+      line-height: 1.65;
+      color: #466357;
+      font-size: clamp(16px, 1.32vw, 20px);
+      max-width: 480px;
+    }
+    small {
+      display: block;
+      color: #526d61;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+    .actions {
+      margin-top: 32px;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .stage {
+      isolation: isolate;
+      position: relative;
+      aspect-ratio: 1/1.05;
+      border-radius: 46% 46% 32px 32px;
+      overflow: hidden;
+      background: linear-gradient(#caeddf, #ecf6bd);
+      display: grid;
+      place-items: center;
+    }
+    .scene {
+      width: 100%;
+      bottom: 0;
+      position: absolute;
+      z-index: -1;
+    }
+    .paper {
+      position: absolute;
+      top: 21%;
+      background: #fffffb;
+      width: 75%;
+      height: 51%;
+      border-radius: 19px;
+      box-shadow: 0 22px 55px #09453933;
+      overflow: hidden;
+      transform: rotate(-4deg);
+    }
+    .chrome {
+      background: #f0f4ef;
+      padding: 4% 6%;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .chrome i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a6bdb0;
+    }
+    .chrome b {
+      background: white;
+      width: 65%;
+      height: 14px;
+      margin: auto;
+      border-radius: 14px;
+    }
+    .lines {
+      padding: 8%;
+    }
+    .lines i {
+      display: block;
+      height: 9px;
+      border-radius: 10px;
+      background: #e5ebe6;
+      margin-bottom: 4%;
+    }
+    .lines i:first-child {
+      background: #a7bfb3;
+      height: 19px;
+      width: 62%;
+      margin-bottom: 8%;
+    }
+    .lines i:nth-child(3n) {
+      width: 80%;
+    }
+    .float {
+      position: absolute;
+      left: 48%;
+      top: 49%;
+      transform: translate(-40%, -40%);
+      z-index: 2;
+    }
+    .card {
+      background: #00452f;
+      color: #fff;
+      border-radius: 7px 26px 26px;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 14px 32px #07392c40;
+      min-width: 222px;
+      font-size: 14px;
+    }
+    .arabic {
+      font: 36px/1.5 ArabicUI;
+      white-space: nowrap;
+    }
+    .beads {
+      height: 9px;
+      margin-top: 15px;
+      background: radial-gradient(circle, #91e4b4 3px, transparent 3.6px) 0
+        0/10px 9px;
+      clip-path: inset(0 var(--cut, 15%) 0 0);
+    }
+    .ptr {
+      width: 45px;
+      position: absolute;
+      left: -35px;
+      top: -35px;
+      filter: drop-shadow(0 4px 4px #00242033);
+    }
+    .switch {
+      position: absolute;
+      bottom: 5%;
+      gap: 2px;
+      background: #fffff9;
+      border-radius: 50px;
+      padding: 5px;
+    }
+    .switch button {
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+    .switch [aria-pressed="true"] {
+      color: white;
+      background: #075342;
+    }
+    .salah .card {
+      background: #854111;
+    }
+    .salah .beads {
+      background: #ffc86c;
+      height: 4px;
+      border-radius: 9px;
+    }
+    .ayah .card {
+      background: #174e89;
+      outline: 3px solid #9fdcff;
+      outline-offset: -4px;
+    }
+    .ayah .beads {
+      display: none;
+    }
+    .band {
+      padding: 7% 6%;
+      background: #093f34;
+      color: #f4ffed;
+      text-align: center;
+    }
+    .band h2,
+    #install h2 {
+      font-size: clamp(36px, 4vw, 66px);
+      margin: 0 0 36px;
+    }
+    .grid {
+      max-width: 1220px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      text-align: left;
+    }
+    .grid img {
+      width: 100%;
+      border-radius: 22px;
+    }
+    .grid p {
+      color: #c2dfd3;
+      font-size: 16px;
+    }
+    h3 {
+      font-size: 24px;
+      margin: 24px 0 0;
+      letter-spacing: -1px;
+    }
+    #install {
+      max-width: 800px;
+      margin: auto;
+      padding: 95px 6%;
+    }
+    li {
+      padding: 10px 0;
+      line-height: 1.6;
+    }
+    video {
+      width: min(86vw, 46vh);
+      border-radius: 20px;
+      display: block;
+    }
+    footer {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 880px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        max-width: 610px;
+        gap: 42px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+      }
+      .stage {
+        min-height: 370px;
+      }
+      .brand {
+        font-size: 19px;
+      }
+      header {
+        gap: 0;
+      }
+      header .btn {
+        font-size: 12px;
+        padding: 10px;
+      }
+      .card {
+        min-width: 180px;
+        padding: 12px 16px;
+        font-size: 12px;
+      }
+      .arabic {
+        font-size: 27px;
+      }
+      .switch button {
+        padding: 9px 14px;
+      }
+      .actions {
+        gap: 14px;
+      }
+      .btn {
+        padding: 14px 18px;
+      }
+      .band {
+        padding: 56px 6%;
+      }
+      h1 {
+        font-size: clamp(43px, 10vw, 66px);
+      }
+    }
+
+    :root {
+      --cursor: #118765;
+      --accent: #075342;
+      --contrast: white;
+      --sky: linear-gradient(#caeddf, #ecf6bd);
+    }
+    [data-theme="dark"] {
+      --cursor: #ffd271;
+      --accent: #ffcf74;
+      --contrast: #1a2140;
+      --sky: linear-gradient(#2b345f, #a096c9);
+    }
+    [data-theme="clay"] {
+      --cursor: #d88442;
+      --accent: #914427;
+      --contrast: #fff9ed;
+      --sky: linear-gradient(#f9cf9f, #ffefbe);
+    }
+    [data-theme="dark"] body {
+      background: #141b34;
+      color: #fff9e7;
+    }
+    [data-theme="clay"] body {
+      background: #fff7ee;
+      color: #74351f;
+    }
+    [data-theme] em,
+    [data-theme] header .btn {
+      color: var(--accent);
+    }
+    [data-theme] p,
+    [data-theme] small {
+      color: inherit;
+      opacity: 0.86;
+    }
+    [data-theme] .actions .btn,
+    [data-theme] #install .btn,
+    [data-theme] .switch [aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--contrast);
+    }
+    .stage {
+      background: var(--sky);
+    }
+
+    [data-theme="dark"] .paper,
+    [data-theme="dark"] .switch {
+      background: #262f53;
+    }
+    [data-theme="dark"] .chrome,
+    [data-theme="dark"] .lines i {
+      background: #465073;
+    }
+    [data-theme="dark"] .chrome b,
+    [data-theme="dark"] .lines i:first-child {
+      background: #67749a;
+    }
+    [data-theme="dark"] .band {
+      background: #202947;
+    }
+    [data-theme="clay"] .band {
+      background: #74351f;
+    }
+    [data-theme="dark"] .card {
+      background: #363255;
+    }
+    [data-theme="dark"] .salah .card {
+      background: #49311f;
+    }
+    [data-theme="dark"] .ayah .card {
+      background: #1b3954;
+    }
+    [data-theme="clay"] .card {
+      background: #f8e3e6;
+      color: #34202a;
+    }
+    [data-theme="clay"] .salah .card {
+      background: #fff0d7;
+    }
+    [data-theme="clay"] .ayah .card {
+      background: #e5f2ff;
+      outline-color: #174e89;
+    }
+    [data-theme="clay"] .float:not(.salah) .beads {
+      filter: brightness(0.4);
+    }
+    [data-theme="dark"] .float:not(.salah) .beads {
+      filter: hue-rotate(105deg);
+    }
+    .navtools {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    select {
+      background: transparent;
+      color: inherit;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+    }
+    option {
+      color: #222;
+      background: white;
+    }
+    @media (max-width: 1040px) {
+      nav {
+        display: none;
+      }
+    }
+    @media (max-width: 560px) {
+      header .btn {
+        display: none;
+      }
+      .hero {
+        padding-top: 0;
+      }
+      h1 {
+        font-size: 54px;
+      }
+      .navtools {
+        max-width: 48%;
+      }
+      select {
+        max-width: 100%;
+      }
+    }
+    [data-theme="dark"] .stage [fill="#185f4b"] {
+      fill: #303455;
+    }
+    [data-theme="dark"] .stage [stroke="#18483d"] {
+      stroke: #171b36;
+    }
+    [data-theme="dark"] .stage [fill="#106449"] {
+      fill: #423f6a;
+    }
+    [data-theme="dark"] .stage [fill="#ffe38a"] {
+      fill: #ffd477;
+    }
+    [data-theme="dark"] .stage [stroke="#28755c"] {
+      stroke: #ffc765;
+    }
+    [data-theme="dark"] .stage [fill="#a2d9a1"] {
+      fill: #817eaf;
+    }
+    [data-theme="dark"] .stage [fill="#64b586"] {
+      fill: #625e97;
+    }
+    [data-theme="dark"] .stage [fill="#2e916d"] {
+      fill: #4b4a7c;
+    }
+    [data-theme="dark"] .stage [fill="#08614c"] {
+      fill: #2e3056;
+    }
+    [data-theme="dark"] .stage [fill="#16684f"] {
+      fill: #34365b;
+    }
+    [data-theme="dark"] .stage [fill="#084b3e"] {
+      fill: #212643;
+    }
+    [data-theme="dark"] .stage [fill="#075342"] {
+      fill: #293055;
+    }
+    [data-theme="clay"] .stage [fill="#185f4b"] {
+      fill: #874629;
+    }
+    [data-theme="clay"] .stage [stroke="#18483d"] {
+      stroke: #603420;
+    }
+    [data-theme="clay"] .stage [fill="#106449"] {
+      fill: #a44b30;
+    }
+    [data-theme="clay"] .stage [fill="#ffe38a"] {
+      fill: #ffce61;
+    }
+    [data-theme="clay"] .stage [stroke="#28755c"] {
+      stroke: #9b4b28;
+    }
+    [data-theme="clay"] .stage [fill="#a2d9a1"] {
+      fill: #edb790;
+    }
+    [data-theme="clay"] .stage [fill="#64b586"] {
+      fill: #d88b61;
+    }
+    [data-theme="clay"] .stage [fill="#2e916d"] {
+      fill: #c36845;
+    }
+    [data-theme="clay"] .stage [fill="#08614c"] {
+      fill: #913f2a;
+    }
+    [data-theme="clay"] .stage [fill="#16684f"] {
+      fill: #99462f;
+    }
+    [data-theme="clay"] .stage [fill="#084b3e"] {
+      fill: #783723;
+    }
+    [data-theme="clay"] .stage [fill="#075342"] {
+      fill: #994825;
+    }
+    .moonCut {
+      display: none;
+    }
+    [data-theme="dark"] .moonCut {
+      display: block;
+    }
+  </style>
+  <link rel="stylesheet" href="story.css" />
+  <header>
+    <a class="brand" href="#"
+      ><svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+      >
+        <defs>
+          <mask
+            id="topMask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="100"
+            height="100"
+          >
+            <rect width="100" height="100" fill="white" />
+            <path
+              d="M52 54Q51 50 55 51L93 63Q97 65 93 67Q72 71 68 92Q66 97 64 93Z"
+              fill="black"
+              stroke="black"
+              stroke-width="12.0"
+              stroke-linejoin="round"
+            />
+            <path fill="black" d="M59 59L100 73V100H73Z" />
+          </mask>
+        </defs>
+        <circle
+          cx="48"
+          cy="48"
+          r="31.0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="16"
+          mask="url(#topMask)"
+        />
+        <path
+          fill="var(--cursor)"
+          d="M52 54Q51 50 55 51L93 63Q97 65 93 67Q72 71 68 92Q66 97 64 93Z"
+        />
+      </svg>
+      WaInQall</a
+    >
+    <nav>
+      <a href="#solution">Live demo</a><a href="#features">Features</a
+      ><a href="#install">How to install</a>
+    </nav>
+    <div class="navtools">
+      <button id="language">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.7"
+          fill="none"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12H21" />
+        </svg></button
+      ><button id="theme"></button
+      ><a class="btn" href="#install">Get for Chrome</a>
+    </div>
+  </header>
+  <main>
+    <section class="vista">
+      <div class="sky" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="stars"></div>
+        <svg class="clouds" viewBox="0 0 1440 500" preserveAspectRatio="none">
+          <defs>
+            <path
+              id="cloud"
+              d="M0 40Q5 20 44 23C65 -13 119 -5 133 20Q166 8 184 31Q219 31 224 40Z"
+            />
+          </defs>
+          <use href="#cloud" x="45" y="190" />
+          <use href="#cloud" transform="translate(1130 300) scale(1.4)" />
+          <use href="#cloud" transform="translate(240 323) scale(.63)" />
+        </svg>
+        <svg class="flock" viewBox="0 0 210 110">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.6"
+            stroke-linecap="round"
+          >
+            <path d="M8 52Q20 51 28 62Q34 48 49 46" />
+            <path d="M83 28Q92 26 97 35Q102 24 114 23" />
+            <path d="M103 84Q112 83 117 92Q123 82 134 81" />
+          </g>
+        </svg>
+        <svg class="valley" viewBox="0 0 1440 400" preserveAspectRatio="none">
+          <defs>
+            <g id="cypress">
+              <path fill="var(--pine)" d="M0 0Q-37 0 0-108Q37 0 0 0" />
+              <path stroke="var(--near)" stroke-width="4" d="M0-62V20" />
+            </g>
+            <g id="minaret">
+              <path fill="#fff1cb" d="M-12 0V-137H12V0" />
+              <path
+                fill="var(--pine)"
+                d="M-14-137L0-175L14-137M-17-102H17L12-94H-12Z"
+              />
+              <path
+                stroke="var(--near)"
+                stroke-width="6"
+                d="M0-127V-109M0-81V-69"
+              />
+              <circle cy="-176" r="4" fill="#f5bd54" />
+            </g>
+            <g id="house">
+              <path fill="#ffedc7" d="M-70 0V-68H70V0" />
+              <path
+                fill="var(--pine)"
+                d="M-69-68C-78-116-24-111 0-154C24-111 78-116 69-68ZM-19 0V-27Q-18-39 0-49Q18-39 19-27V0Z"
+              />
+              <path stroke="#f1b952" stroke-width="4" d="M0-148V-175" />
+              <path fill="#ffc353" d="M2-193A13 13 0 1 0 14-176Q-4-176 2-193" />
+              <path
+                stroke="var(--pine)"
+                stroke-width="9"
+                d="M-45-42V-21M45-42V-21"
+              />
+            </g>
+          </defs>
+          <path
+            fill="var(--far)"
+            d="M0 45C240 23 387 295 694 224S1120 148 1440 48V401H0Z"
+          />
+          <path
+            fill="var(--hill)"
+            d="M0 80C226 115 398 290 646 259S1113 4 1440 150V401H0Z"
+          />
+          <path
+            fill="var(--mid)"
+            d="M0 183Q245 110 520 245T1020 215T1440 170V400H0Z"
+          />
+          <g transform="translate(1196 258)">
+            <use href="#minaret" transform="translate(107 0) scale(1.37)" />
+            <use href="#minaret" x="-102" />
+            <use href="#house" transform="scale(1.22)" />
+          </g>
+          <g transform="translate(207 206) scale(.68)">
+            <use href="#minaret" x="-99" />
+            <use href="#house" />
+          </g>
+          <use href="#cypress" transform="translate(44 203) scale(1.45)" />
+          <use href="#cypress" x="94" y="193" />
+          <use href="#cypress" x="305" y="212" />
+          <use href="#cypress" x="1029" y="264" />
+          <use href="#cypress" transform="translate(1390 246) scale(1.6)" />
+          <path
+            fill="var(--pine)"
+            d="M0 208Q180 136 438 249T1020 261Q1300 202 1440 270V400H0Z"
+          />
+          <path
+            fill="var(--near)"
+            d="M0 255C277 218 426 368 722 335S1154 316 1440 222V400H0Z"
+          />
+          <path
+            fill="var(--mid)"
+            opacity=".46"
+            d="M0 330Q294 203 700 378T1440 302V400H0Z"
+          />
+        </svg>
+      </div>
+      <svg
+        class="portrait"
+        viewBox="0 0 400 230"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path fill="var(--far)" d="M0 42Q97 120 224 76T400 38V230H0Z" />
+        <path fill="var(--hill)" d="M0 73Q100 35 245 107T400 70V230H0Z" />
+        <g transform="translate(288 139) scale(.58)">
+          <use href="#minaret" x="-96" />
+          <use href="#house" />
+          <use href="#minaret" transform="translate(101 0) scale(1.22)" />
+        </g>
+        <path fill="var(--mid)" d="M0 140Q119 179 240 131T400 136V230H0Z" />
+        <g transform="translate(45 139) scale(.83)">
+          <use href="#cypress" />
+          <use href="#cypress" transform="translate(38 6) scale(.75)" />
+        </g>
+        <path fill="var(--pine)" d="M0 123Q80 116 193 155T400 134V230H0Z" />
+        <path fill="var(--near)" d="M0 190Q148 127 400 188V230H0Z" />
+      </svg>
+      <div class="center">
+        <h1>Busy days. Late nights.<br /><em>Remember Allah.</em></h1>
+        <p>Dhikr, prayer times and Quran verses beside your cursor.</p>
+        <div class="actions">
+          <a class="btn" download href="WaInQall.zip"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M10 1V13M5 8l5 5 5-5M2 14v4h16v-4" /></svg
+            >Download free</a>
+        </div>
+        <small>Chrome desktop · Manual install · No account needed</small>
+      </div>
+      <button id="motion" aria-pressed="false">Pause motion</button>
+    </section>
+    <section class="workday reveal">
+      <div>
+        <h2>You meant to pause<br /><em>after the next email.</em></h2>
+        <p>
+          Then came the meeting, the deadline and a few last edits. By the time
+          you close your laptop, it’s already night. When was the last time you
+          paused for dhikr?
+        </p>
+      </div>
+      <video
+        id="workFilm"
+        
+        controls
+        playsinline
+        preload="none"
+        aria-label="WaInQall demo"
+      ></video>
+    </section>
+    <section class="pause reveal" id="solution">
+      <div>
+        <h2>Try a reminder<br><em>by your cursor.</em></h2>
+        <p>Move across the sample page or tap anywhere on it for another example.</p>
+        <div class="choose"><button data-kind="dhikr">Dhikr</button><button data-kind="salah">Salah</button><button data-kind="ayah">Ayah</button></div>
+        <label class="cycle"><input type="checkbox" id="cycleDemo" checked><span>Cycle through reminders</span></label>
+      </div>
+      <button type="button" id="sandbox" aria-label="Show another example">
+        <span class="bar"></span><span class="liveCard"></span>
+      </button>
+    </section>
+    <div id="features"></div>
+    <section class="details reveal">
+      <h2>Make it yours.</h2>
+      <details name="faq" open>
+        <summary>When should reminders appear?</summary>
+        <p>
+          Set minutes and seconds for timed reminders. Dhikr can appear at
+          random, at fixed intervals, after a pause, or stay in view. A queue
+          handles overlaps. Set a gap between reminders and decide whether
+          interrupted ones should resume.
+        </p>
+      </details>
+      <details name="faq">
+        <summary>How can I change the floating card?</summary>
+        <p>
+          Choose a layout, frame, size, opacity and distance from your cursor
+          for each reminder. Try Silk line, Tasbih beads, Prayer arches,
+          Crescent trail, Corner ring or Frame trace. Change their color,
+          thickness and direction, or turn progress off.
+        </p>
+      </details>
+      <details name="faq">
+        <summary>Can I keep work and personal settings separate?</summary>
+        <p>
+          Switch between Personal, Work and Study profiles. Exclude specific
+          websites and use snooze or presentation mode when you need quiet. On
+          supported pages, Alt + Shift + Y requests a reminder, Alt + Shift + H
+          dismisses it and Alt + Shift + D pauses or resumes reminders.
+        </p>
+      </details>
+      <details name="faq">
+        <summary>Which languages and themes are included?</summary>
+        <p>
+          Use English, Arabic, French or Indonesian in the extension. Choose
+          your theme, adjust fonts and reduce motion. Here on the website, use
+          the sun or moon button for Mint Valley or Midnight Gold.
+        </p>
+      </details>
+      <details name="faq">
+        <summary>Where does my data go?</summary>
+        <p>
+          Your preferences live in your browser. Export a settings backup or
+          choose to save a copy to browser sync. Counts and journal entries stay
+          in the local profile. You can enter your city manually. The extension
+          needs website access to place reminders on supported pages.
+        </p>
+      </details>
+    </section>
+    <section id="install" class="reveal">
+      <h2>Start with one reminder.</h2>
+      <ol>
+        <li>Download the Chrome ZIP and extract it into a permanent folder.</li>
+        <li>
+          Open <code>chrome://extensions</code> and turn on
+          <b>Developer mode</b>.
+        </li>
+        <li>
+          Click <b>Load unpacked</b> and select the folder containing
+          <code>manifest.json</code>.
+        </li>
+      </ol>
+      <a class="btn" download href="WaInQall.zip">Download WaInQall</a>
+      <footer>
+        <svg
+          class="footArt"
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path fill="var(--far)" d="M0 80Q250 200 610 112T1440 50V240H0Z" />
+          <path fill="var(--hill)" d="M0 50Q500 182 895 110T1440 78V240H0Z" />
+          <use href="#cypress" x="92" y="132" />
+          <use href="#cypress" x="140" y="149" />
+          <g transform="translate(1210 133) scale(.64)">
+            <use href="#house" />
+            <use href="#minaret" x="95" />
+          </g>
+          <path fill="var(--pine)" d="M0 110Q470 178 940 126T1440 120V240H0Z" />
+          <path fill="var(--near)" d="M0 130Q400 112 760 142T1440 116V240H0Z" />
+        </svg>
+        <a class="brand" href="#"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+          >
+            <defs>
+              <mask
+                id="bottomMask"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="100"
+                height="100"
+              >
+                <rect width="100" height="100" fill="white" />
+                <path
+                  d="M52 54Q51 50 55 51L93 63Q97 65 93 67Q72 71 68 92Q66 97 64 93Z"
+                  fill="black"
+                  stroke="black"
+                  stroke-width="12.0"
+                  stroke-linejoin="round"
+                />
+                <path fill="black" d="M59 59L100 73V100H73Z" />
+              </mask>
+            </defs>
+            <circle
+              cx="48"
+              cy="48"
+              r="31.0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="16"
+              mask="url(#bottomMask)"
+            />
+            <path
+              fill="var(--cursor)"
+              d="M52 54Q51 50 55 51L93 63Q97 65 93 67Q72 71 68 92Q66 97 64 93Z"
+            />
+          </svg>
+          WaInQall</a
+        ><a href="https://github.com/MAROKI01/DikrCursor" class="github"
+          ><svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.11-.12-.3-.52-1.48.11-3.07 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.59.23 2.77.11 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+            /></svg
+          >GitHub</a
+        ><a
+          class="btn feedback"
+          href="https://github.com/MAROKI01/DikrCursor/issues/new?template=feedback.yml"
+          >Send feedback</a
+        >
+      </footer>
+    </section>
+  </main>
+  <script src="story.js"></script><script src="demo.js"></script>
+</html>
+

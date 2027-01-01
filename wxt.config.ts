@@ -24,14 +24,14 @@ export default defineConfig({
   manifest: {
     icons,
     action: { default_icon: icons },
-    name: "DikrCursor",
+    name: "WaInQall",
     description:
       "Offline multilingual cursor reminders, prayer times and daily ayah.",
     host_permissions: ["http://*/*", "https://*/*"],
     commands: {
       "toggle-pause": {
         suggested_key: { default: "Alt+Shift+D" },
-        description: "Pause or resume DikrCursor",
+        description: "Pause or resume WaInQall",
       },
       dismiss: {
         suggested_key: { default: "Alt+Shift+H" },

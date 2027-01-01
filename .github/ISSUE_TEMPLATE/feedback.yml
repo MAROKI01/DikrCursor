@@ -1,10 +1,10 @@
-name: DikrCursor feedback
+name: WaInQall feedback
 description: Report a bug, suggest an improvement, or flag a content correction.
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping improve DikrCursor. **This report is public.**
+        Thank you for helping improve WaInQall. **This report is public.**
         Please leave out personal details, exact locations, journal entries, browsing history and settings backups. Crop sensitive information out of screenshots.
   - type: dropdown
     id: category
@@ -21,7 +21,7 @@ body:
   - type: dropdown
     id: area
     attributes:
-      label: Which part of DikrCursor?
+      label: Which part of WaInQall?
       multiple: true
       options:
         - Installation or onboarding
@@ -48,4 +48,4 @@ body:
     id: environment
     attributes:
       label: Browser, operating system and extension version
-      placeholder: Chrome on Windows 11, DikrCursor 1.0.9
+      placeholder: Chrome on Windows 11, WaInQall 1.1.0

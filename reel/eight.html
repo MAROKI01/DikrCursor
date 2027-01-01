@@ -1,0 +1,65 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Inter;src:url(../.output/landing/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font:500 25px Inter;color:#073c32}
+.brand{position:absolute;top:80px;display:flex;align-items:center;gap:11px;justify-content:center;width:100%;font-size:33px;letter-spacing:-1.6px;font-weight:780}
+.scene{position:absolute;bottom:-3px;width:754px;left:-17px}
+.ptr{position:absolute;width:76px;filter:drop-shadow(1px 6px 5px #17473844)}
+h1{margin:0;position:absolute;top:188px;text-align:center;width:100%;font-size:81px;letter-spacing:-5.3px;line-height:1;font-weight:680;color:#082f2b}
+em{font:italic 98px/.99 Georgia;letter-spacing:-5px;display:block}
+h1 span{display:inline-block}
+.paper{position:absolute;top:461px;left:72px;width:576px;height:398px;border-radius:31px;overflow:hidden;background:#fffef9;box-shadow:0 26px 52px -10px #06392c36,0 4px 7px #062a2514;border:2px solid #ffffff}
+nav{height:67px;background:#eff4ee;display:flex;align-items:center;padding:0 28px;gap:9px}
+i{border-radius:50%;width:14px;height:14px;background:#aac3b7}
+nav:after{content:"";height:28px;border-radius:20px;background:white;width:325px;margin-left:26px}
+section{padding:32px 40px}
+b{display:block;font-size:33px;letter-spacing:-1.1px}
+small{display:block;margin-top:10px;color:#648279;font-size:23px}
+button{position:absolute;bottom:34px;right:38px;border:0;border-radius:42px;background:#075342;color:white;padding:17px 36px;font:650 24px Inter}
+hr{height:13px;border:none;border-radius:20px;background:#dfebe4;margin:17px 0}
+.row{display:flex;align-items:center;gap:15px;margin:21px 0}
+.row strong{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;font-size:22px;margin-right:-23px;border:3px solid white}
+.note{background:#064c38;color:white;padding:29px 38px;border-radius:9px 37px 37px;position:absolute;left:127px;top:564px;box-shadow:0 17px 34px #092e253f}
+.note b{color:#fff9e6;font-size:32px}.note small{color:#bfe8cc}.note strong{display:inline-block;margin-top:22px;font-size:22px;padding:8px 20px;border-radius:25px;background:#ffffff22}
+#ring{position:absolute;border:4px solid #fff;border-radius:50%;width:104px;height:104px}
+</style>
+<div class=brand><img src="../public/wainqall.svg" width=49>WaInQall</div>
+<div id=art></div><main></main>
+<div class=note><b>Morning adhkar</b><small>Time for a little dhikr</small><strong>Later</strong></div>
+<h1></h1><div id=ring></div><div id=mouse></div>
+<script>
+const $=q=>document.querySelector(q)
+const lines='<hr><hr style="width:80%"><hr style="width:56%">'
+const content=[lines+lines+lines,'<b>Project update</b><small>To Sara Karim</small>'+lines+'<button>Send　↗</button>','<b>Design review</b><small>Starting now · 30 min</small><div class=row><strong style="background:#ffdfa4">SK</strong><strong style="background:#cce6fc">AM</strong><strong style="background:#a6e6be">YL</strong></div><button>Join meeting</button>', '<b>Today’s tasks</b>'+['Review the brief','Update the timeline','Share the report'].map((x,i)=>'<div class=row><i style="width:30px;height:30px;border:3px solid #6eaa91;background:none;text-align:center;font:800 20px Inter">'+(i?'':'✓')+'</i>'+x+'</div>').join(''),'<b>New message</b><small>Can you check one more thing?</small>'+lines+'<button>Reply</button>']
+$('main').innerHTML=content.map(v=>'<div class=paper><nav><i></i><i></i><i></i></nav><section>'+v+'</section></div>').join('')
+const cues=[[0,'I’ll do it','in a minute.',[0,.24,.4,.52,.63,.78]],[2,'Just one more','email.',[0,.33,.59,.92]],[3.91,'One more','meeting.',[0,.21,.49]],[5.26,'One more','task.',[0,.23,.52]],[6.6,'And then','another one.',[0,.16,.39,.73]]]
+const path=[[0,35,804],[.55,181,538],[1.24,217,709],[1.5,217,709],[2.18,497,578],[2.91,561,796],[3.27,561,796],[3.83,309,629],[4.71,487,794],[4.91,487,794],[5.86,151,695],[6.27,152,733],[6.68,152,733],[7.61,523,778],[8.2,447,793]]
+window.draw=t=>{
+ const e=(a,b)=>{let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*x*(10+x*(-15+6*x))}
+ const colors=[[224,240,228],[212,244,216],[208,235,251],[255,236,185],[244,209,183]]
+ const starts=[0,1.73,3.58,4.99,6.39]
+ document.body.style.background='rgb('+colors[0].map((v,k)=>colors.slice(1).reduce((r,c,i)=>r+(c[k]-r)*e(starts[i+1],starts[i+1]+.72),v)).join(',')+')'
+ const j=cues.findLastIndex(c=>t>=c[0]),[a,first,last,delay]=cues[j]
+ let count=0
+ const phrase=v=>v.split(' ').map(w=>{let b=a+delay[count++],p=e(b,b+.27);return '<span style="opacity:'+p+';transform:translateY('+(1-p)*31+'px) rotate('+(-4+4*p)+'deg)">'+w+'</span>'}).join(' ')
+ $('h1').innerHTML=phrase(first)+'<em>'+phrase(last)+'</em>'
+ $('h1').style.fontSize=first.length>10?'74px':'81px'
+ const fade=j===4?0:e(cues[j+1][0]-.18,cues[j+1][0])
+ $('h1').style.opacity=1-fade;$('h1').style.transform='translateY('+(-23*fade)+'px)'
+ $('.scene').style.transform='translateX('+Math.sin(t*.64)*13+'px)'
+ $('.scene>path').setAttribute('transform','translate('+(-145+t*31)+' '+(Math.sin(t*4)*5+226)+')')
+ const hit=[1.38,3.07,4.79,6.36,7.75].reduce((x,a)=>x+Math.exp(-(((t-a)/.075)**2)),0)
+ document.querySelectorAll('.paper').forEach((w,i)=>{
+ const side=i%2?1:-1,p=i?e(starts[i],starts[i]+.62):1,depth=starts.slice(i+1).reduce((v,a)=>v+e(a,a+.58),0)
+ w.style.opacity=p
+ w.style.transform='perspective(1400px) translate('+((1-p)*420*side+side*depth*17)+'px,'+((1-p)*135-depth*19+Math.sin(t*2+i)*8)+'px) rotateY('+(side*(4+(1-p)*38))+'deg) rotate('+side*(3+depth*2.3+(1-p)*12+Math.sin(t*1.7))+'deg) scale('+(1-depth*.048+.044*Math.sin(Math.PI*p)-.017*hit)+')'
+ })
+ $('.note').style.transform='translateY('+((1-e(0,.48))*82-112*e(1.4,1.85))+'px) scale('+(1-.06*hit)+')'
+ $('.note').style.opacity=e(0,.38)*(1-e(1.43,1.81))
+ let x=35,y=804
+ path.slice(1).forEach(([b,u,v],i)=>{const [a,c,d]=path[i],p=e(a,b);x+=(u-c)*p;y+=(v-d)*p+Math.sin(Math.PI*p)*((i%2?1:-1)*44)})
+ $('.ptr').style.transform='translate('+(x-5)+'px,'+(y-5)+'px) scale('+(1-.22*hit)+')'
+ const click=[1.38,3.07,4.79,6.36,7.75].filter(a=>t>=a).pop()??-1
+ const q=e(click-.035,click+.34);ring.style.opacity=1-q;ring.style.transform='translate('+(x-52)+'px,'+(y-52)+'px) scale('+q+')'
+}
+</script>
+

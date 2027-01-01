@@ -1,0 +1,104 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Inter;src:url(../.output/landing/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font:500 25px Inter;color:#073c32}
+.brand{position:absolute;top:80px;display:flex;align-items:center;gap:11px;justify-content:center;width:100%;font-size:33px;letter-spacing:-1.6px;font-weight:780}
+.scene{position:absolute;bottom:-3px;width:754px;left:-17px}
+.ptr{position:absolute;width:76px;filter:drop-shadow(1px 6px 5px #17473844)}
+h1{margin:0;position:absolute;top:188px;text-align:center;width:100%;font-size:81px;letter-spacing:-5.3px;line-height:1;font-weight:680;color:#082f2b}
+em{font:italic 98px/.99 Georgia;letter-spacing:-5px;display:block}
+h1 span{display:inline-block}
+.paper{position:absolute;top:461px;left:72px;width:576px;height:398px;border-radius:31px;overflow:hidden;background:#fffef9;box-shadow:0 26px 52px -10px #06392c36,0 4px 7px #062a2514;border:2px solid #ffffff}
+nav{height:67px;background:#eff4ee;display:flex;align-items:center;padding:0 28px;gap:9px}
+i{border-radius:50%;width:14px;height:14px;background:#aac3b7}
+nav:after{content:"";height:28px;border-radius:20px;background:white;width:325px;margin-left:26px}
+section{padding:32px 40px}
+b{display:block;font-size:33px;letter-spacing:-1.1px}
+small{display:block;margin-top:10px;color:#648279;font-size:23px}
+button{position:absolute;bottom:34px;right:38px;border:0;border-radius:42px;background:#075342;color:white;padding:17px 36px;font:650 24px Inter}
+hr{height:13px;border:none;border-radius:20px;background:#dfebe4;margin:17px 0}
+.row{display:flex;align-items:center;gap:15px;margin:21px 0}
+.row strong{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;font-size:22px;margin-right:-23px;border:3px solid white}
+.note{background:#064c38;color:white;padding:29px 38px;border-radius:9px 37px 37px;position:absolute;left:127px;top:564px;box-shadow:0 17px 34px #092e253f}
+.note b{color:#fff9e6;font-size:32px}.note small{color:#bfe8cc}.note strong{display:inline-block;margin-top:22px;font-size:22px;padding:8px 20px;border-radius:25px;background:#ffffff22}
+#ring{position:absolute;border:4px solid #fff;border-radius:50%;width:104px;height:104px}
+</style>
+<div id=night></div><div class=brand><img src="../public/wainqall.svg" width=49>WaInQall</div>
+<div id=art></div><main></main>
+<div class=note><b>Morning adhkar</b><small>Time for a little dhikr</small><strong>Still on my list</strong></div>
+<h1></h1><div id=ring></div><div id=mouse></div>
+<style>
+body{background:#def0df}#world{position:absolute;inset:0}#night{position:absolute;inset:0;background:linear-gradient(#0b1a38,#354571 64%,#e59173)}
+#phone{position:absolute;width:302px;height:515px;top:419px;left:209px;background:#112e35;border:9px solid #133430;border-radius:47px;overflow:hidden;box-shadow:0 25px 57px #002e4055}
+#phone:after{content:'';position:absolute;left:102px;top:12px;background:#092624;width:81px;height:21px;border-radius:99px}
+#time{position:absolute;inset:0;text-align:center;background:linear-gradient(#bde3df,#ffdfab);padding-top:85px;font-size:74px;letter-spacing:-4px;font-weight:700}
+#clock{text-align:center;font-size:136px;font-weight:650;letter-spacing:-8px;position:absolute;top:538px;width:100%;font-variant-numeric:tabular-nums}
+#verse{position:absolute;top:490px;width:100%;text-align:center;font:600 52px/1.65 Arabic;color:#094b39}
+#product{position:absolute;top:425px;left:150px;width:420px;border-radius:25px;box-shadow:0 21px 56px #07393442}
+#sign{position:absolute;top:477px;width:100%;text-align:center;color:#064634;font-size:77px;font-weight:800;letter-spacing:-5px}
+@font-face{font-family:Arabic;src:url(../.output/landing/arabic.woff2)}
+</style>
+<div id=world></div><div id=clock></div><div id=phone><div id=feed></div><div id=time>08:30<div style="font:500 18px Inter;letter-spacing:0">Monday morning</div><div style="margin:80px 14px;background:#fff9;padding:19px;border-radius:20px;font:700 22px Inter;letter-spacing:0">Morning adhkar</div></div></div>
+<img id=product><div id=verse dir="rtl">أَدْوَمُهَا وَإِنْ قَلَّ<div style="font:600 24px Inter;margin-top:20px">Sahih al-Bukhari 6465</div></div>
+<div id=sign><img src="../public/wainqall.svg" width=132><br>WaInQall<div style="font:550 30px Inter;letter-spacing:0;margin-top:18px">A little, every day.</div></div>
+<script>
+const cues=[[0,'I only opened','my phone'],[1.34,'to check','the time.'],[2.79,'One','video.'],[4.26,'Then','another.'],[5.49,'I kept','scrolling.'],[6.92,'Twenty minutes','gone.'],[8.54,'Back to','work.'],[9.73,'One more','email.'],[11.05,'One more','meeting.'],[12.7,'By the time','I looked up,'],[14.71,'it was','dark.'],[16.31,'And my morning','adhkar?'],[18.21,'Still on','my list.'],[20.52,'So I put','a reminder'],[21.99,'where my eyes','already go.'],[23.94,'Right beside','my cursor.'],[25.89,'A few words','of dhikr.'],[27.55,'A prayer','time.'],[28.9,'An','ayah.'],[30.34,'When the Prophet','peace be upon him,'],[32,'was asked which','deeds Allah loves most,'],[34.27,'he said,',''],[35.07,'The most','consistent,'],[36.57,'even if','small.'],[38.54,'Tomorrow,',''],[39.6,'when I check','the time,'],[41.2,'I’ll take','a moment'],[42.45,'to remember','Allah.']]
+const $=q=>document.querySelector(q)
+const blocks=['Project update','Design review','Today’s tasks','New message']
+$('main').innerHTML=blocks.map((v,i)=>'<div class=paper><nav><i></i><i></i><i></i></nav><section><b>'+v+'</b><small>'+['To Sara Karim','Starting now · 30 min','Review the brief','Can you check this?'][i]+'</small><hr><hr style="width:80%"><hr style="width:56%"><button>'+['Send','Join meeting','Done','Reply'][i]+'</button></section></div>').join('')
+feed.innerHTML=['#9ce3eb','#ffc592','#c7a7e8','#8fe6c1','#ffd48d','#91beee'].map((c,i)=>`<div style="height:497px;background:${c};position:relative;overflow:hidden"><svg width="284" height="497"><circle cx="180" cy="151" r="68" fill="#fff5c2"/><path fill="#295463" d="M-150 409L33 175L140 300L229 212L460 520H-150Z"/><path fill="#10786c" d="M-110 513Q75 234 386 322V520Z"/><g fill="white"><path d="M42 118q9 -10 21 3q10 -14 24 -9q-12 1 -24 18Z"/></g></svg><div style="position:absolute;left:22px;bottom:68px;font-weight:700;color:white">▶　${['The coast','Sunset walks','Night hiking','Outside','Golden hour','Weekend'][i]}</div><div style="background:white;height:5px;position:absolute;bottom:39px;left:21px;border-radius:8px"></div></div>`).join('')
+const path=[[0,53,794],[2.48,252,744],[3.74,382,675],[4.44,366,521],[5.19,419,774],[6.42,417,540],[7.85,424,720],[9.99,555,796],[10.33,555,796],[10.98,248,570],[11.8,513,793],[12.56,331,615],[14,520,828],[16,469,769],[19.58,469,769],[21.8,118,563],[23.68,151,477],[26.25,186,530],[27.36,128,498],[28.75,472,943],[30.21,601,839]]
+const palettes=[[0,[224,240,228]],[3.86,[255,231,186]],[5.24,[209,232,248]],[8.25,[209,245,219]],[10.58,[210,233,251]],[12,[255,218,169]],[20,[210,245,219]],[27.26,[255,236,187]],[28.69,[215,235,250]],[30,[212,240,224]]]
+window.draw=t=>{
+const e=(a,b)=>{let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
+const win=(a,b,d=.37)=>e(a,a+d)*(1-e(b-d,b))
+const n=e(12.68,15.17)-e(20.62,23.71)
+night.style.opacity=n
+document.body.style.background='rgb('+palettes[0][1].map((c,i)=>palettes.slice(1).reduce((v,[a,r])=>v+(r[i]-v)*e(a,a+.7),c)).join(',')+')'
+$('.scene').style.transform='translateX('+Math.sin(t*.64)*13+'px)'
+$('.scene').style.filter='brightness('+(1-.43*n)+')'
+$('.scene>path').setAttribute('transform','translate('+(-235+((t*28+89)%720))+' '+(Math.sin(t*4)*6+237)+')')
+$('.scene>circle').setAttribute('cy',323+108*n)
+$('.scene>circle').setAttribute('fill',n>.6?'#fffaea':'#ffe38a')
+$('.brand').style.color=$('h1').style.color=n>.47?'#fffbed':'#073b31'
+$('.brand').style.opacity=1-e(41.1,42)
+const j=cues.findLastIndex(c=>t>=c[0]),[a,u,v]=cues[j],end=cues[j+1]?.[0]??45.3
+const phrase=(str,delay)=>str.split(' ').map((w,i)=>{let p=e(a+delay+i*.087,a+delay+.245+i*.087);return '<span style="opacity:'+p+';transform:translateY('+(1-p)*31+'px) rotate('+(-4+4*p)+'deg)">'+w+'</span>'}).join(' ')
+$('h1').innerHTML=phrase(u,0)+'<em style="font-size:'+Math.min(96,1290/Math.max(v.length,1))+'px">'+phrase(v,.22)+'</em>'
+$('h1').style.fontSize=Math.min(79,1070/u.length)+'px'
+$('h1').style.opacity=1-e(end-.17,end)
+$('h1').style.transform='translateY('+(-23*e(end-.17,end))+'px)'
+const back=e(38.28,38.85)
+phone.style.opacity=1-e(8.28,8.86)+back-e(41.07,41.81)
+phone.style.transform='perspective(1200px) rotateY('+(-11+Math.sin(t*2)*8)+'deg) rotate('+(-4+Math.sin(t*1.7)*3)+'deg) translateY('+(-300*win(8.28,9.6,.58)+14*Math.sin(t*2))+'px)'
+time.firstElementChild.innerText=back?'Tuesday morning':'Monday morning';time.lastElementChild.innerText=back?'سُبْحَانَ اللَّهِ':'Morning adhkar';time.lastElementChild.style.font=back?'600 32px Arabic':'700 22px Inter';time.style.opacity=1-e(2.46,2.99)+back
+const scroll=e(3.87,4.49)+e(5.18,5.72)+e(5.75,6.21)+e(6.19,6.6)+e(6.68,7.01)
+feed.style.transform='translateY('+(-497*scroll)+'px)'
+Array.from(feed.children).forEach((el,i)=>{el.lastChild.style.width=240*e([2.55,4.24,5.55,6,6.55,6.99][i],[4.09,5.56,6.14,6.49,7.02,8.5][i])+'px';el.firstChild.style.transform='scale(1.24) translateX('+Math.sin(t*1.8+i)*17+'px)';el.firstChild.style.filter='hue-rotate('+i*41+'deg)'})
+const starts=[8.29,10.46,11.97,12.46]
+document.querySelectorAll('.paper').forEach((w,i)=>{
+const side=i%2?1:-1,p=e(starts[i],starts[i]+.61),depth=starts.slice(i+1).reduce((v,a)=>v+e(a,a+.58),0)
+w.style.opacity=p*(1-e(13+i*.11,13.55+i*.11))
+w.style.transform='perspective(1400px) translate('+((1-p)*413*side+side*depth*17)+'px,'+((1-p)*123-depth*12+Math.sin(t*2+i)*8-336*e(13+i*.11,13.75+i*.11))+'px) rotateY('+(side*(4+(1-p)*38))+'deg) rotate('+side*(3+depth*2.3+(1-p)*12+Math.sin(t*1.7))+'deg)'
+})
+const minutes=540+Math.round(887*e(13.23,15.64))
+clock.innerText=Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,0)
+clock.style.color='white';clock.style.opacity=win(13.38,16.09)
+$('.note').style.opacity=win(16.04,20.59,.6);$('.note').style.transform='translate(42px,'+(40*(1-e(16,16.68)))+'px)'
+let x=53,y=794
+path.slice(1).forEach(([b,u,v],i)=>{const [a,c,d]=path[i],p=e(a,b);x+=(u-c)*p;y+=(v-d)*p+Math.sin(Math.PI*p)*((i%2?1:-1)*38)})
+const click=[2.4,10.18,11.8,28.75].filter(a=>t>=a).pop()??-1
+$('.ptr').style.transform='translate('+(x-5)+'px,'+(y-5)+'px) scale('+(1-.23*Math.exp(-(((t-click)/.09)**2)))+')'
+$('.ptr').style.opacity=1-e(29.82,30.44)
+const q=e(click-.035,click+.34);ring.style.opacity=1-q;ring.style.transform='translate('+(x-52)+'px,'+(y-52)+'px) scale('+q+')'
+const k=t<27.45?0:t<28.93?1:2
+product.src='../.output/film/en'+['dhikr','salah','ayah'][k]+'.png'
+product.style.left=(k?150:x+62)+'px';product.style.top=(k?425:y+44)+'px';product.style.borderRadius=(k?26:48)+'px'
+product.style.opacity=k===0?win(23.3,27.45,.38):k===1?win(27.45,28.93,.17):win(28.93,30.62,.18)
+product.style.transform='scale('+(k?.95:.87+.09*e(23.31,24))+')'
+verse.style.opacity=win(30.49,38.67,.55)
+verse.style.transform='translateY('+(45*(1-e(30.49,31.45)))+'px)'
+sign.style.opacity=e(41.44,42.21)
+sign.style.transform='scale('+(.86+.14*e(41.44,42.21))+')'
+}
+</script>
+

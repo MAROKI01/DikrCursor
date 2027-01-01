@@ -330,8 +330,8 @@ export function Tools({
                     } catch {
                       note(
                         t(
-                          "Invalid backup. Choose a DikrCursor JSON file.",
-                          "ملف غير صالح. اختر نسخة DikrCursor.",
+                          "Invalid backup. Choose a WaInQall JSON file.",
+                          "ملف غير صالح. اختر نسخة WaInQall.",
                         ),
                       );
                     }

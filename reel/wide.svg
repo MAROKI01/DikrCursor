@@ -1,0 +1,14 @@
+<svg class="scene" viewBox="0 0 1320 460" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="tree"><path fill="#185f4b" d="M0 0Q-35 0 0-89Q34 0 0 0"/><path stroke="#18483d" stroke-width="4" d="M0 19V-40"/></g><g id="tower"><path fill="#fff3cd" d="M-9 0v-94H9V0"/><path fill="#106449" d="M-10-95L0-123L10-95M-14-70H14L10-64H-10Z"/><path stroke="#185f4b" stroke-width="4" d="M0-86v11"/></g><path id="star" fill="#ffffe1" d="M0-14Q1 0 12 0Q1 0 0 14Q-1 0-12 0Q-1 0 0-14"/></defs>
+<circle cx="868" cy="246" r="60" fill="#ffdf98"/>
+<path stroke="#23664b" stroke-width="3" stroke-linecap="round" fill="none" d="M188 100q10-3 17 6q5-13 17-13m20-26q12 0 15 7q5-9 15-10"/>
+<use href="#star" x="755" y="187"/><use href="#star" x="1234" y="108"/>
+<path fill="#a2d9a1" d="M0 241Q153 191 332 282T690 291Q933 217 1040 291T1320 234V460H0Z"/>
+<path fill="#65b688" d="M0 314Q162 252 331 299T751 304Q911 238 1100 314T1320 261V460H0Z"/>
+<path fill="#2e916d" d="M0 304Q150 396 341 327T706 344Q860 396 1094 318T1320 335V460H0Z"/>
+<g transform="translate(768 -83) scale(.91)"><use href="#tower" x="550" y="500"/><use href="#tower" x="422" y="530"/>
+<path fill="#fff2ce" d="M430 532V450H540V532"/><path fill="#08614c" d="M429 450C413 410 468 408 485 379C502 408 556 410 541 450M464 525V487Q485 451 506 487V525"/><path d="M485 382V355" stroke="#eeaa42" stroke-width="4"/><path fill="#ffcf63" d="M486 338a13 13 0 1 0 12 17q-18 0-12-17"/>
+</g>
+<use href="#tree" x="68" y="386"/><use href="#tree" x="105" y="405"/><use href="#tree" x="745" y="384"/>
+<path fill="#16684f" d="M0 364Q129 428 328 363T706 377Q975 435 1108 379T1320 356V460H0Z"/>
+<path fill="#084b3e" d="M0 404Q142 374 299 414T730 416Q919 376 1145 417T1320 393V460H0Z"/></svg>

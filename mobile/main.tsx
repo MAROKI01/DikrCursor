@@ -49,7 +49,7 @@ function Mobile() {
           <div className="row">
             <b className="popupBrand">
               <Brand />
-              DikrCursor
+              WaInQall
             </b>
             <button
               aria-label={settings}
