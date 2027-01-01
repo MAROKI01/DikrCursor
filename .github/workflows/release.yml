@@ -1,0 +1,44 @@
+name: Release WaInQall
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run zip
+      - run: |
+          version=${GITHUB_REF_NAME#v}
+          test "$version" = "$(node -p 'require("./package.json").version')"
+          zip=".output/wainqall-$version-chrome.zip"
+          unzip -tq "$zip"
+          test "$version" = "$(unzip -p "$zip" manifest.json | jq -r .version)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome
+          path: .output/wainqall-*-chrome.zip
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: chrome
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          gh release create "$GITHUB_REF_NAME" wainqall-*-chrome.zip \
+            --verify-tag --title "WaInQall $GITHUB_REF_NAME" --notes-file "$notes"

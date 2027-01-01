@@ -14,7 +14,7 @@
   <a href="https://maroki01.github.io/WaInQall/#solution">Try the live demo</a> ·
   <a href="#install-in-chrome">Installation</a> ·
   <a href="#themes">Screenshots</a> ·
-  <a href="https://github.com/MAROKI01/WaInQall/releases/tag/v1.0.10">Previous release notes</a> ·
+  <a href="https://github.com/MAROKI01/WaInQall/releases/tag/v1.1.0">Release notes</a> ·
   <a href="https://github.com/MAROKI01/WaInQall/issues/new?template=feedback.yml">Send feedback</a>
 </p>
 
