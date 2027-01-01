@@ -2112,6 +2112,28 @@ html .workday .cinema:fullscreen #workFilm {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
+.desktop-link, .copy-status {
+  display: none;
+}
+@media (max-width: 800px), (hover: none) and (pointer: coarse) {
+  a[download] { display: none; }
+  .desktop-link { display: inline-flex; min-height: 44px; align-items: center; }
+  .actions { position: relative; }
+  .copy-status:not(:empty) {
+    display: block;
+    position: absolute;
+    top: 100%;
+    width: min(90vw, 320px);
+    padding: 8px;
+    background: #073e35;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+    z-index: 2;
+  }
+  #install .copy-status:not(:empty) { position: static; }
+  .copy-status input { width: 100%; }
+}
 .policy {
   display: block;
   width: fit-content;

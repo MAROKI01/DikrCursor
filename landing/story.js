@@ -255,6 +255,36 @@ if (ar) {
   translate("#install>.btn", "تحميل WaInQall");
   translate("footer a:last-child", "أرسل ملاحظاتك");
 }
+const desktopLink = new URL(ar ? "ar.html" : "./", "https://maroki01.github.io/WaInQall/").href;
+for (const download of all("a[download]")) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn desktop-link";
+  const label = ar ? "نسخ الرابط للكمبيوتر" : "Copy link for desktop";
+  button.textContent = label;
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  status.className = "copy-status";
+  download.after(button, status);
+  let reset;
+  button.onclick = async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(desktopLink);
+      status.textContent = ar ? "تم نسخ الرابط" : "Link copied";
+      reset = setTimeout(() => { status.textContent = ""; }, 3000);
+    } catch {
+      status.textContent = ar ? "اضغط مطولًا لنسخ الرابط" : "Press and hold to copy";
+      const field = document.createElement("input");
+      field.readOnly = true;
+      field.dir = "ltr";
+      field.value = desktopLink;
+      field.setAttribute("aria-label", label);
+      status.append(field);
+      field.select();
+    }
+  };
+}
 $("#sandbox").insertAdjacentHTML("beforeend", page + pointer);
 function motion(off) {
   root.classList.toggle("still", off);

@@ -10,16 +10,17 @@
 <p align="center">
   Dhikr, prayer times and Quran verses beside your cursor.<br>
   <strong>WaInQall 1.1.0 · Previously DikrCursor</strong><br>
-  <a href="https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.10/dikrcursor-1.0.10-chrome.zip"><strong>Previous release · v1.0.10</strong></a> ·
+  <a href="https://maroki01.github.io/WaInQall/WaInQall.zip"><strong>Download WaInQall for Chrome</strong></a> ·
+  <a href="https://maroki01.github.io/WaInQall/#solution">Try the live demo</a> ·
   <a href="#install-in-chrome">Installation</a> ·
   <a href="#themes">Screenshots</a> ·
-  <a href="https://github.com/MAROKI01/DikrCursor/releases/tag/v1.0.10">Previous release notes</a> ·
-  <a href="https://github.com/MAROKI01/DikrCursor/issues/new?template=feedback.yml">Send feedback</a>
+  <a href="https://github.com/MAROKI01/WaInQall/releases/tag/v1.0.10">Previous release notes</a> ·
+  <a href="https://github.com/MAROKI01/WaInQall/issues/new?template=feedback.yml">Send feedback</a>
 </p>
 
 ## Install in Chrome
 
-1. For WaInQall, build the ZIP using the development instructions below. For the previously published release, download [dikrcursor-1.0.10-chrome.zip](https://github.com/MAROKI01/DikrCursor/releases/download/v1.0.10/dikrcursor-1.0.10-chrome.zip) from the release assets. The **Source code** archives require a separate build.
+1. On desktop Chrome, [download the latest WaInQall ZIP](https://maroki01.github.io/WaInQall/WaInQall.zip).
 2. Extract the ZIP into a folder you plan to keep.
 3. Open `chrome://extensions` in desktop Chrome and turn on **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
@@ -66,7 +67,7 @@ The interface supports English, Arabic, French and Indonesian.
 
 ## Feedback
 
-[Open the feedback form](https://github.com/MAROKI01/DikrCursor/issues/new?template=feedback.yml) to report a bug, suggest a feature or request a content correction. You need a GitHub account to submit a report. [Browse existing reports](https://github.com/MAROKI01/DikrCursor/issues) to follow progress.
+[Open the feedback form](https://github.com/MAROKI01/WaInQall/issues/new?template=feedback.yml) to report a bug, suggest a feature or request a content correction. You need a GitHub account to submit a report. [Browse existing reports](https://github.com/MAROKI01/WaInQall/issues) to follow progress.
 
 Reports are public. Please omit personal details, precise locations, private notes and settings backups.
 

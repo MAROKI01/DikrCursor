@@ -67,7 +67,7 @@ copy("public/icon32.png", "favicon.png");
 for (const icon of ["apple-touch-icon.png", "icon192.png", "icon512.png"])
   copy("mobile/" + icon, icon);
 
-const base = "https://maroki01.github.io/DikrCursor/";
+const base = "https://maroki01.github.io/WaInQall/";
 const template = fs.readFileSync("landing/index.html", "utf8");
 for (const ar of [false, true]) {
   const lang = ar ? "ar" : "en";
