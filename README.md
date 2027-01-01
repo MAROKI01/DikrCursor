@@ -1,6 +1,6 @@
 ## English
 
-<p align="center"><a href="#english"><strong>English</strong></a> · <a href="#العربية"><strong>العربية</strong></a></p>
+<p align="center"><a href="#english"><img src="docs/language-en.svg" alt="English" width="116" height="40"></a> &nbsp; <a href="#العربية"><img src="docs/language-ar.svg" alt="العربية" width="116" height="40"></a></p>
 
 <p align="center">
   <img src="public/wainqall.svg" width="96" height="96" alt="WaInQall Qalam Q logo">
@@ -117,7 +117,7 @@ See the in-app credits and the notice in [the Quran dataset](src/data/quran.json
 
 ## العربية
 
-<p align="center"><a href="#english"><strong>English</strong></a> · <a href="#العربية"><strong>العربية</strong></a></p>
+<p align="center"><a href="#english"><img src="docs/language-en.svg" alt="English" width="116" height="40"></a> &nbsp; <a href="#العربية"><img src="docs/language-ar.svg" alt="العربية" width="116" height="40"></a></p>
 
 <p align="center"><img src="public/wainqall.svg" width="96" height="96" alt="شعار وإن قلّ"></p>
 <h1 align="center">وَإِنْ قَلَّ · WaInQall</h1>
@@ -221,4 +221,4 @@ npm run landing
 
 <p dir="rtl">راجع قسم المصادر داخل التطبيق والتنبيه في <a href="src/data/quran.json">ملفّ بيانات القرآن</a> للاطلاع على مصادر النصوص والترجمات. تشمل بيانات المدن معلومات من GeoNames بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
-<p align="center"><a href="#english"><strong>English</strong></a> · <a href="#العربية"><strong>العربية</strong></a></p>
+<p align="center"><a href="#english"><img src="docs/language-en.svg" alt="English" width="116" height="40"></a> &nbsp; <a href="#العربية"><img src="docs/language-ar.svg" alt="العربية" width="116" height="40"></a></p>
