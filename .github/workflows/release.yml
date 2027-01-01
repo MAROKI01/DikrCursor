@@ -2,6 +2,10 @@ name: Release WaInQall
 on:
   push:
     tags: ["v*"]
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
+env:
+  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.1.0' }}
 permissions:
   contents: read
 jobs:
@@ -9,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.RELEASE_TAG }}
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -16,15 +22,16 @@ jobs:
       - run: npm ci
       - run: npm run zip
       - run: |
-          version=${GITHUB_REF_NAME#v}
+          version=${RELEASE_TAG#v}
           test "$version" = "$(node -p 'require("./package.json").version')"
           zip=".output/wainqall-$version-chrome.zip"
           unzip -tq "$zip"
           test "$version" = "$(unzip -p "$zip" manifest.json | jq -r .version)"
+          cp "$zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: chrome
-          path: .output/wainqall-*-chrome.zip
+          path: wainqall-*-chrome.zip
           if-no-files-found: error
   publish:
     needs: build
@@ -39,6 +46,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          notes="docs/releases/$GITHUB_REF_NAME.md"
-          gh release create "$GITHUB_REF_NAME" wainqall-*-chrome.zip \
-            --verify-tag --title "WaInQall $GITHUB_REF_NAME" --notes-file "$notes"
+          notes="docs/releases/$RELEASE_TAG.md"
+          gh release create "$RELEASE_TAG" wainqall-*-chrome.zip \
+            --verify-tag --title "WaInQall $RELEASE_TAG" --notes-file "$notes"
