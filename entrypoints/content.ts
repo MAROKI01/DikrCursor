@@ -47,7 +47,9 @@ export default defineContentScript({
       send("sync");
     }
     let stopObserving = () => {};
+    let prayerTimer = 0;
     function hide() {
+      clearTimeout(prayerTimer);
       stopObserving();
       active = undefined;
       host.remove();
@@ -146,6 +148,25 @@ export default defineContentScript({
       main.dir = "auto";
       Object.assign(main.style, cardTypography(design, true, true));
       main.textContent = title;
+      clearTimeout(prayerTimer);
+      // Advance alerts expire at prayer time. Arrival alerts have a grace period.
+      if (kind === "salah" && item.priority === 3) {
+        const update = () => {
+          const now = Date.now();
+          const left = prayerCountdown(item.stale, now, prefs.ar);
+          main.textContent = title;
+          if (left) {
+            const label = document.createElement("span");
+            label.style.display = "inline-block";
+            label.textContent = left;
+            main.append(" · ", label);
+          }
+          if (left) {
+            prayerTimer = window.setTimeout(update, (item.stale - now - 1) % 60000 + 1);
+          }
+        };
+        update();
+      }
       const viewport = document.createElement("div");
       viewport.style.cssText = "max-height:min(42vh,360px);overflow:hidden";
       const body = document.createElement("div");
@@ -307,3 +328,4 @@ export default defineContentScript({
     });
   },
 });
+import { prayerCountdown } from "../src/core/prayer-countdown";

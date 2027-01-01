@@ -34,6 +34,7 @@ import {
   type Settings,
 } from "../core/model";
 import { schedule, clock } from "../core/times";
+import { prayerCountdown } from "../core/prayer-countdown";
 import "@fontsource-variable/inter";
 import "../styles/style.css";
 import "../styles/visual.css";
@@ -859,7 +860,11 @@ function App({ initial }: { initial: Settings }) {
         : index === 1
           ? [
               prayer
-                ? names[prayer.i][lang] + " · " + clock(s, prayer.time)
+                ? [
+                    names[prayer.i][lang],
+                    clock(s, prayer.time),
+                    prayerCountdown(prayer.time, now, s.ar),
+                  ].filter(Boolean).join(" · ")
                 : t("Prayer time", "وقت الصلاة"),
               p.city,
             ]
