@@ -689,6 +689,40 @@ footer {
     transform: scaleY(-0.55);
   }
 }
+/* On small screens a flipped, non-scaling stroke flickers at zero height.
+   Move the flock as a single layer and keep the wing strokes visible. */
+@keyframes mobileGlide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(42%, -28%, 0); }
+}
+@keyframes mobileWing {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(.62); }
+}
+@keyframes mobileDrift {
+  from { transform: translate3d(-8%, 0, 0); }
+  to { transform: translate3d(9%, 0, 0); }
+}
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .vista .flock {
+    animation: mobileGlide 12s ease-in-out infinite alternate;
+  }
+  .vista .flock path {
+    animation: mobileWing 1.15s ease-in-out infinite alternate;
+  }
+  .vista .flock path:nth-child(2) { animation-delay: -.65s; }
+  .vista .flock path:nth-child(3) { animation-delay: -1.3s; }
+  .vista .clouds {
+    animation: mobileDrift 14s ease-in-out infinite alternate;
+  }
+  .vista .clouds use:last-child,
+  .vista .sun,
+  [data-theme="dark"] .vista .stars,
+  .vista .center .btn::after,
+  html:not(.still) .vista .center {
+    animation: none;
+  }
+}
 .sun {
   animation: rise 5s ease-in-out infinite alternate;
 }
