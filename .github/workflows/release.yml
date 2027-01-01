@@ -2,10 +2,8 @@ name: Release WaInQall
 on:
   push:
     tags: ["v*"]
-    branches: [main]
-    paths: [".github/workflows/release.yml"]
 env:
-  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.1.0' }}
+  RELEASE_TAG: ${{ github.ref_name }}
 permissions:
   contents: read
 jobs:
