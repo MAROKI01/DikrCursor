@@ -5,6 +5,7 @@ fs.mkdirSync(out, { recursive: true });
 const copy = (src, name) => fs.copyFileSync(src, out + name);
 for (const name of [
   "share-en.jpg",
+  "google1873f88539870478.html",
   "share-ar.jpg",
   "privacy.html",
   "info.css",
