@@ -1,0 +1,59 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2);
+}
+@font-face {
+  font-family: ArabicUI;
+  src: url(arabic.woff2);
+}
+body {
+  margin: 0;
+  background: linear-gradient(#c9efe4, #fffdf5 55%) fixed;
+  color: #073e35;
+  font:
+    clamp(1rem, 2vw, 1.15rem)/1.75 Inter,
+    ArabicUI,
+    sans-serif;
+}
+main {
+  max-width: 42rem;
+  margin: auto;
+  padding: 6vh 6vw;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+img {
+  vertical-align: middle;
+  margin-inline-end: 0.5rem;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.35;
+}
+h2 {
+  font-size: 1.25em;
+  margin: 2em 0 0.3em;
+}
+p {
+  margin: 0.3em 0 1em;
+}
+[dir="rtl"] {
+  line-height: 2;
+}
+.missing {
+  text-align: center;
+  padding-top: 18vh;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #fff8df;
+    background: linear-gradient(#303a63, #131a32 65%) fixed;
+  }
+}

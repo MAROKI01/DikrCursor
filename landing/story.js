@@ -44,7 +44,7 @@ const chapters = [
 ];
 const $ = (s) => document.querySelector(s),
   all = (s) => document.querySelectorAll(s);
-const ar = new URLSearchParams(location.search).get("lang") === "ar";
+const ar = (new URLSearchParams(location.search).get("lang") || document.documentElement.lang) === "ar";
 const root = document.documentElement;
 root.lang = ar ? "ar" : "en";
 root.dir = ar ? "rtl" : "ltr";
@@ -52,7 +52,8 @@ $("#language").title = ar ? "English" : "العربية";
 $("#language").setAttribute("aria-label", $("#language").title);
 $("#language").onclick = () => {
   const url = new URL(location.href);
-  url.searchParams.set("lang", ar ? "en" : "ar");
+  url.pathname = url.pathname.replace(/[^/]*$/, ar ? "index.html" : "ar.html");
+  url.searchParams.delete("lang");
   location.assign(url);
 };
 function theme(dark) {
@@ -203,7 +204,7 @@ chapters.forEach(([label, title, copy, file, caption], i) => {
   $("#features").append(el);
 });
 if (ar) {
-  document.title = "WaInQall · وَإِنْ قَلَّ";
+  document.title = "وإن قلّ | تذكير بالأذكار والصلاة وآيات القرآن";
   const translate = (selector, ...strings) =>
     all(selector).forEach((el, i) => (el.innerHTML = strings[i]));
   translate("nav a", "تجربة مباشرة", "المزايا", "طريقة التثبيت");
@@ -249,6 +250,8 @@ if (ar) {
     "افتح <bdi>chrome://extensions</bdi> وفعّل وضع المطوّر.",
     "اختر «تحميل إضافة غير مضغوطة» ثم حدّد المجلّد الذي يحتوي على <bdi>manifest.json</bdi>.",
   );
+  $(".policy").href = "privacy.html#ar";
+  translate(".policy", "سياسة الخصوصية");
   translate("#install>.btn", "تحميل WaInQall");
   translate("footer a:last-child", "أرسل ملاحظاتك");
 }

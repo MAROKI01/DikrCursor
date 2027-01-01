@@ -2060,3 +2060,12 @@ html .workday .cinema:fullscreen #workFilm {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
+.policy {
+  display: block;
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
