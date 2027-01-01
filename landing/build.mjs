@@ -107,9 +107,13 @@ for (const ar of [false, true]) {
     );
   fs.writeFileSync(out + (ar ? "ar.html" : "index.html"), html);
 }
+const pages = ["", "ar.html", "privacy.html"].map(path => new URL(path, base).href);
+fs.writeFileSync(out + "sitemap.txt", pages.join("\n") + "\n");
 fs.writeFileSync(
   out + "sitemap.xml",
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "ar.html", "privacy.html"].map((path) => `<url><loc>${base}${path}</loc></url>`).join("\n")}
-</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(url => `  <url><loc>${url.replaceAll("&", "&amp;")}</loc></url>`).join("\n")}
+</urlset>
+`,
 );
