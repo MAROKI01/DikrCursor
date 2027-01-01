@@ -1,3 +1,7 @@
+## English
+
+<p align="center"><a href="#english"><strong>English</strong></a> · <a href="#العربية"><strong>العربية</strong></a></p>
+
 <p align="center">
   <img src="public/wainqall.svg" width="96" height="96" alt="WaInQall Qalam Q logo">
 </p>
@@ -108,3 +112,113 @@ Load `.output/chrome-mv3` using **Load unpacked**. Use `npm run zip`, `npm run e
 ## Credits
 
 See the in-app credits and the notice in [the Quran dataset](src/data/quran.json) for text and translation attribution. City data includes GeoNames information under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+---
+
+## العربية
+
+<p align="center"><a href="#english"><strong>English</strong></a> · <a href="#العربية"><strong>العربية</strong></a></p>
+
+<p align="center"><img src="public/wainqall.svg" width="96" height="96" alt="شعار وإن قلّ"></p>
+<h1 align="center">وَإِنْ قَلَّ · WaInQall</h1>
+<p align="center" dir="rtl">قليلٌ كل يوم · <a href="https://sunnah.com/bukhari:6464">صحيح البخاري 6464</a><br>
+أذكار ومواقيت الصلاة وآيات من القرآن بجانب مؤشّر الفأرة.<br>
+<strong>WaInQall 1.1.0 · عُرفت سابقًا باسم DikrCursor</strong><br>
+<a href="https://maroki01.github.io/WaInQall/WaInQall.zip">تحميل الإضافة لكروم</a> ·
+<a href="https://maroki01.github.io/WaInQall/ar.html#solution">جرّبها مباشرة</a> ·
+<a href="#التثبيت">التثبيت</a> · <a href="#السمات">الصور</a> ·
+<a href="https://github.com/MAROKI01/WaInQall/releases/tag/v1.1.0">ملاحظات الإصدار</a> ·
+<a href="https://github.com/MAROKI01/WaInQall/issues/new?template=feedback.yml">أرسل ملاحظاتك</a></p>
+
+## التثبيت
+
+<ol dir="rtl">
+<li>على الكمبيوتر، افتح كروم و<a href="https://maroki01.github.io/WaInQall/WaInQall.zip">حمّل أحدث إصدار بصيغة ZIP</a>.</li>
+<li>فكّ الضغط في مجلّد دائم.</li>
+<li>افتح <code>chrome://extensions</code> وفعّل <strong>وضع المطوّر</strong>.</li>
+<li>اختر <strong>تحميل إضافة غير مضغوطة</strong> وحدّد المجلّد الذي يحتوي على <code>manifest.json</code>.</li>
+<li>اختر التذكيرات وحدّد موقعك إن كنت تستخدم مواقيت الصلاة، ثم أكمل الإعداد. ثبّت الإضافة في شريط الأدوات من قائمة الإضافات للوصول إليها بسرعة.</li>
+</ol>
+
+<p dir="rtl"><strong>جرّبها الآن.</strong> افتح موقعًا عاديًا أو حدّثه إن كان مفتوحًا، ثم اضغط <kbd>Alt + Shift + Y</kbd> لعرض تذكير. تقيّد صفحات كروم الداخلية ومتجر كروم الإلكتروني عمل الإضافات. إذا لم يعمل الاختصار، راجع <code>chrome://extensions/shortcuts</code>.</p>
+<p dir="rtl">للتحديث، استبدل الملفات في المجلّد نفسه بملفات الإصدار الجديد واضغط على <strong>إعادة التحميل</strong> في بطاقة الإضافة.</p>
+
+## التذكيرات العائمة
+
+<p dir="rtl">افتح <strong>الإعدادات ← التذكيرات</strong> واختر الذكر أو الصلاة أو الآية، ثم افتح <strong>البطاقة العائمة</strong>. يُحفظ لكل تذكير شكل العدّ التنازلي ولونه وسُمكه واتجاهه وموضعه.</p>
+
+| الذكر · حبّات السبحة | الصلاة · مسار الهلال | الآية · محيط الإطار |
+| :---: | :---: | :---: |
+| ![ذكر بحبّات السبحة في Mint Valley](docs/screenshots/dhikr-beads.png) | ![صلاة بمسار الهلال في Midnight Gold](docs/screenshots/salah-crescent.png) | ![آية بمحيط الإطار في Atlas Clay](docs/screenshots/ayah-trace.png) |
+
+<p dir="rtl">هذه الأنماط الافتراضية الثلاثة. يمكنك أيضًا اختيار الخط الحريري أو أقواس الصلاة أو حلقة الزاوية لأي تذكير. حرّك المؤشّر فوق المعاينة واضغط على <strong>إعادة التشغيل</strong> لمشاهدة العدّ التنازلي. يظهر عند تحديد مدة للتذكير وتفعيل الحركة. للذكر، اختر فاصلًا عشوائيًا أو ثابتًا.</p>
+<p dir="rtl">تشترك التذكيرات في <strong>مؤشّر واحد</strong>. احتفظ بمؤشّر النظام أو جرّب الزيتون أو الهلال أو النجمة. قارن في المعاينة شكل المؤشّر في الوضع العادي وعند المرور والنقر والتحميل. تحتفظ حقول النص وأدوات تغيير الحجم بمؤشّراتها الأصلية.</p>
+
+## السمات
+
+| Mint Valley | Midnight Gold | Atlas Clay |
+| :---: | :---: | :---: |
+| ![مواقيت الصلاة في Mint Valley](docs/screenshots/mint-valley-popup.png) | ![مواقيت الصلاة في Midnight Gold](docs/screenshots/midnight-gold-popup.png) | ![مواقيت الصلاة في Atlas Clay](docs/screenshots/atlas-clay-popup.png) |
+| [تطبيق الهاتف المرافق](docs/screenshots/light-mobile.png) | [تطبيق الهاتف المرافق](docs/screenshots/dark-mobile.png) | [تطبيق الهاتف المرافق](docs/screenshots/clay-mobile.png) |
+| [تصميم بطاقة الذكر](docs/screenshots/mint-valley.png) | [إعدادات الصلاة](docs/screenshots/midnight-gold.png) | [توقيت الآية](docs/screenshots/atlas-clay.png) |
+
+[شاهد الفيديو التعريفي ومدته 18 ثانية](landing/WaInQall.mp4)
+
+## ما الذي يمكنك فعله؟
+
+<ul dir="rtl">
+<li><strong>الذكر</strong> — اختر أذكارًا أو أضف أذكارك الخاصة. اعرضها عشوائيًا أو في أوقات محدّدة أو عند توقّف المؤشّر أو باستمرار.</li>
+<li><strong>الصلاة</strong> — حدّد مدينتك وطريقة الحساب واضبط تنبيهات كل صلاة والتذكيرات المسبقة.</li>
+<li><strong>الآية</strong> — اختر سورًا أو آيات من القرآن الكريم كاملًا. اقرأ النص العربي مع ترجمة إنجليزية اختيارية ومرجع كل آية.</li>
+<li><strong>تخصيص كل تذكير</strong> — اضبط الإطار والألوان والحجم والشفافية والموضع بالنسبة إلى المؤشّر في المعاينة المباشرة. انسخ التصميم إلى تذكيرات أخرى مع الاحتفاظ بتوقيت كل منها.</li>
+<li><strong>التحكّم في المقاطعات</strong> — استثنِ مواقع أو أجّل التنبيهات أو أوقف التذكيرات مؤقتًا أثناء الكتابة أو مشاركة الشاشة أو مشاهدة الفيديو.</li>
+<li><strong>أدوات يومية</strong> — حدّد هدفًا للتسبيح ودوّن تأملاتك. تتوفر الأداتان أيضًا في تطبيق الهاتف المرافق المستقل.</li>
+</ul>
+
+<p dir="rtl">تدعم الواجهة الإنجليزية والعربية والفرنسية والإندونيسية.</p>
+
+![إعدادات الذكر ومعاينة التذكير العائم في Mint Valley](docs/screenshots/mint-valley.png)
+
+## الملاحظات
+
+<p dir="rtl"><a href="https://github.com/MAROKI01/WaInQall/issues/new?template=feedback.yml">افتح نموذج الملاحظات</a> للإبلاغ عن خلل أو اقتراح ميزة أو طلب تصحيح محتوى. تحتاج إلى حساب GitHub لإرسال البلاغ. <a href="https://github.com/MAROKI01/WaInQall/issues">تصفّح البلاغات الحالية</a> لمتابعة التقدّم.</p>
+<p dir="rtl">البلاغات علنية. تجنّب مشاركة بياناتك الشخصية وموقعك الدقيق وملاحظاتك الخاصة والنسخ الاحتياطية للإعدادات.</p>
+
+## الخصوصية والأذونات
+
+<p dir="rtl">تحتاج الإضافة إلى الوصول إلى المواقع لعرض البطاقة العائمة على الصفحات المدعومة. يمكنك إدخال المدينة يدويًا دون منح إذن الموقع. تبقى اليوميات والعدّادات في ملفّ المتصفّح المحلي، ويمكن لأي شخص لديه وصول إليه قراءتها.</p>
+
+## التطوير
+
+<p dir="rtl">استخدم Node.js 24 وnpm، ونفّذ الأوامر التالية من المجلّد الرئيسي للمستودع.</p>
+
+```sh
+npm ci
+npm run check
+node tests/snapshot.test.mjs
+npm run zip
+npm run landing
+```
+
+<p dir="rtl">ستجد ملفّ ZIP في <code>.output/</code>. افتح <code>.output/landing/index.html</code> لعرض صفحة الموقع.</p>
+<p dir="rtl">حمّل <code>.output/chrome-mv3</code> باستخدام <strong>تحميل إضافة غير مضغوطة</strong>. استخدم <code>npm run zip</code> أو <code>npm run edge</code> أو <code>npm run firefox</code> لحزم الإضافة. لتطبيق الهاتف المرافق، نفّذ <code>npm run mobile</code> وقدّم محتويات <code>.output/mobile</code> عبر localhost أو HTTPS لدعم العمل دون اتصال.</p>
+
+## بنية المشروع
+
+| المجلّد | المحتويات |
+| --- | --- |
+| `entrypoints/` | عامل WXT في الخلفية وسكربتات المحتوى وصفحات المتصفّح |
+| `src/ui/` | واجهات React وعناصر التحكّم في التذكيرات ورسوم SVG |
+| `src/core/` | الإعدادات والجدولة وطابور التذكيرات والنسخ الاحتياطية |
+| `src/data/` | القرآن والترجمات والأذكار ونصوص الواجهة |
+| `src/styles/` | الأنماط المشتركة والسمات وتخطيطات الإعدادات |
+| `public/` | الشعار وأيقونات الإضافة وقاعدة بيانات المدن |
+| `landing/` | صفحة المنتج والعرض التفاعلي والفيديو القصير |
+| `mobile/` | تطبيق الهاتف المرافق دون اتصال وسكربت البناء |
+| `tests/` | الاختبارات الآلية |
+
+## المصادر
+
+<p dir="rtl">راجع قسم المصادر داخل التطبيق والتنبيه في <a href="src/data/quran.json">ملفّ بيانات القرآن</a> للاطلاع على مصادر النصوص والترجمات. تشمل بيانات المدن معلومات من GeoNames بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+
+<p align="center"><a href="#english"><strong>English</strong></a> · <a href="#العربية"><strong>العربية</strong></a></p>
