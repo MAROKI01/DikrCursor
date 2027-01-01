@@ -556,6 +556,23 @@ section {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+/* Let a partial swipe stay between sections instead of pulling it back. */
+@media (hover: none) and (pointer: coarse) {
+  html {
+    scroll-snap-type: y proximity;
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .vista {
+    overflow: clip;
+    overflow-anchor: none;
+  }
+  .vista:is(.is-scrolling, :active) :is(.clouds, .flock, .flock path) {
+    animation-play-state: paused;
+  }
+}
 .workday,
 .details,
 #install {

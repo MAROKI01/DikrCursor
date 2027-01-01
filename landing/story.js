@@ -408,6 +408,22 @@ function player(video) {
 }
 player($("#workFilm"));
 
+// Freeze the sky at its current frame until touch scrolling settles.
+const touchScreen = matchMedia("(hover: none) and (pointer: coarse)");
+const hero = $(".vista");
+let resumeSky;
+function settleSky() {
+  clearTimeout(resumeSky);
+  hero.classList.remove("is-scrolling");
+}
+window.addEventListener("scroll", () => {
+  if (!touchScreen.matches || window.scrollY > hero.offsetHeight) return;
+  hero.classList.add("is-scrolling");
+  clearTimeout(resumeSky);
+  resumeSky = setTimeout(settleSky, 200);
+}, { passive: true });
+window.addEventListener("scrollend", settleSky);
+
 // A short wheel step should reach the adjacent panel. Keep native touch,
 // keyboard, zoom and scrolling within oversized panels.
 const panels = [...all("main > section, #features > section")];
