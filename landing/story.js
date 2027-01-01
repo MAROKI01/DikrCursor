@@ -410,6 +410,24 @@ player($("#workFilm"));
 
 // Freeze the sky at its current frame until touch scrolling settles.
 const touchScreen = matchMedia("(hover: none) and (pointer: coarse)");
+// Mobile browsers can delay updating dvh while the address bar retracts.
+const viewport = window.visualViewport;
+if (viewport && touchScreen.matches) {
+  let frame;
+  function syncHeight() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (viewport.scale !== 1) return;
+      const height = Math.ceil(viewport.height) + "px";
+      if (root.style.getPropertyValue("--visible-height") !== height)
+        root.style.setProperty("--visible-height", height);
+    });
+  }
+  viewport.addEventListener("resize", syncHeight);
+  window.addEventListener("scrollend", syncHeight);
+  window.addEventListener("pageshow", syncHeight);
+  syncHeight();
+}
 const hero = $(".vista");
 let resumeSky;
 function settleSky() {

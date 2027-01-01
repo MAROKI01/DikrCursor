@@ -559,7 +559,7 @@ section {
 @media (hover: none) and (pointer: coarse) {
   /* Match the visible viewport as the browser toolbar expands or retracts. */
   section {
-    min-height: 100dvh;
+    min-height: var(--visible-height, 100dvh);
   }
   html {
     overflow-x: clip;
@@ -1220,11 +1220,11 @@ html[lang="ar"] .center p {
     height: 52svh;
   }
   .feature figure {
-    height: 50dvh;
+    height: calc(var(--visible-height, 100dvh) / 2);
   }
   .feature > div {
     padding: 0 7% 6vh;
-    min-height: 50dvh;
+    min-height: calc(var(--visible-height, 100dvh) / 2);
     display: grid;
     align-content: center;
   }
